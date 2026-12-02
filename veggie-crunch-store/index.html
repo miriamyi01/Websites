@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🥕 Veggie Crunch</title>
+<meta name="description" content="¡Lo saludable también puede ser delicioso! Descubre nuestros snacks de vegetales y encuentra tu sabor favorito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta name="theme-color" content="#06110b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥕%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="progress" id="bar"></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="#inicio" class="logo">VEGGIE<span>CRUNCH</span></a>
+    <input type="checkbox" id="nav-toggle" hidden>
+    <nav class="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acts">
+      <button class="ibtn" id="loginBtn"><i class="fa-regular fa-user"></i><span id="loginTxt">Ingresar</span></button>
+      <button class="ibtn cartb" id="cartBtn" aria-label="Carrito"><i class="fa-solid fa-bag-shopping"></i><b id="cartN">0</b></button>
+    </div>
+    <label for="nav-toggle" class="burger" aria-label="Abrir menú"><i></i><i></i><i></i></label>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== VISTA: INICIO ===== -->
+<div class="view" id="v-inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1><span>Solo buen</span><span>crunch <em>☺</em></span></h1>
+        <p>Conoce Veggie Crunch: chips reales de vegetales, hechas con ingredientes simples y sustentables.</p>
+        <div class="cta"><a href="#tienda" class="btn">Comprar ahora</a><a href="#nosotros" class="btn ghost">Conócenos</a></div>
+      </div>
+      <div class="hero-img">
+        <span class="sticker s1">100% vegetal</span>
+        <span class="sticker s2">Sin conservadores</span>
+        <img src="https://images.unsplash.com/photo-1759465201025-0f4a876efa47?auto=format&fit=crop&w=900&q=75" alt="Chips crujientes dentro de una bolsa dorada" width="900" height="900">
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Sin gluten</span><span>Horneadas lento</span><span>Vegetales reales</span><span>Crujientes de verdad</span><span>Hecho en México</span><span>Sin conservadores</span>
+      <span>Sin gluten</span><span>Horneadas lento</span><span>Vegetales reales</span><span>Crujientes de verdad</span><span>Hecho en México</span><span>Sin conservadores</span>
+    </div>
+  </div>
+
+  <section class="statsec"><div class="wrap stats">
+    <div><b data-n="12000">0</b>bolsas al mes</div>
+    <div><b data-n="15">0</b>sabores</div>
+    <div><b data-n="30">0</b>productores aliados</div>
+    <div><b data-n="98">0</b>% de clientes que repiten</div>
+  </div></section>
+
+  <section class="benefits">
+    <div class="wrap">
+      <h2>Snackear sin culpa<br>sí es posible</h2>
+      <div class="cards">
+        <div class="card"><b>🌱</b><h3>Ingredientes simples</h3><p>Vegetal, aceite y sal de mar. Nada que no puedas pronunciar.</p></div>
+        <div class="card"><b>🔥</b><h3>Horneadas, no fritas</h3><p>Menos grasa y más sabor natural en cada rebanada.</p></div>
+        <div class="card"><b>🌾</b><h3>Sin gluten</h3><p>Aptas para casi toda la mesa, del lunch a la peli.</p></div>
+        <div class="card"><b>♻️</b><h3>Empaque responsable</h3><p>Bolsas pensadas para reducir plástico en cada envío.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap split">
+      <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1744659749700-c4213f840355?auto=format&fit=crop&w=900&q=75" alt="Canasta de camotes frescos" width="900" height="900"></div>
+      <div>
+        <h2>Del campo a tu bolsa en tres pasos</h2>
+        <ol>
+          <li><span>1</span><div><b>Seleccionamos</b>Trabajamos con productores locales y vegetales de temporada.</div></li>
+          <li><span>2</span><div><b>Rebanamos y horneamos</b>Rebanadas finas, horno lento y un toque de sal de mar.</div></li>
+          <li><span>3</span><div><b>Empacamos fresco</b>Sellamos al momento para conservar el crujido.</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="news"><div class="wrap">
+    <h2>Arma tu pedido crunch</h2>
+    <p>Filtra por tipo, agrega al carrito y recibe tus snacks favoritos.</p>
+    <a href="#tienda" class="btn">Ir a la tienda</a>
+  </div></section>
+</div>
+
+<!-- ===== VISTA: TIENDA ===== -->
+<div class="view" id="v-tienda">
+  <section class="shop">
+    <div class="wrap">
+      <h2 class="shop-title">VEGGIE CRUNCH</h2>
+      <p class="shop-lead">¡Lo saludable también puede ser delicioso!</p>
+      <p class="shop-sub">Descubre nuestros snacks de vegetales y encuentra tu sabor favorito.</p>
+      <div class="toolbar">
+        <div class="chips">
+          <button class="chip on" data-c="all">Todos</button>
+          <button class="chip" data-c="sale">🔥 Ofertas</button>
+          <button class="chip" data-c="chips">Chips</button>
+          <button class="chip" data-c="mixes">Mixes</button>
+          <button class="chip" data-c="packs">Packs</button>
+        </div>
+        <input type="search" id="search" placeholder="Buscar snack…" aria-label="Buscar">
+        <select id="sort" aria-label="Ordenar">
+          <option value="def">Ordenar</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="products" id="grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== VISTA: NOSOTROS (misión, visión, valores) ===== -->
+<div class="view" id="v-nosotros">
+  <section class="shop">
+    <div class="wrap">
+      <h2 class="shop-title">Nosotros</h2>
+      <p class="shop-lead">Hacemos que comer bien sea fácil y delicioso.</p>
+      <div class="mv">
+        <div><i class="fa-solid fa-bullseye"></i><h2>Misión</h2><p>Crear snacks de vegetales reales, crujientes y accesibles, con ingredientes simples y procesos que respetan a las personas y al planeta.</p></div>
+        <div><i class="fa-solid fa-eye"></i><h2>Visión</h2><p>Ser la marca de snacks saludables favorita de México, reconocida por su sabor, su transparencia y su impacto positivo en el campo.</p></div>
+      </div>
+      <h2>Nuestros valores</h2>
+      <div class="cards">
+        <div class="card"><b><i class="fa-solid fa-leaf"></i></b><h3>Naturalidad</h3><p>Vegetales reales, sin aditivos innecesarios.</p></div>
+        <div class="card"><b><i class="fa-solid fa-handshake"></i></b><h3>Comunidad</h3><p>Compramos a productores locales.</p></div>
+        <div class="card"><b><i class="fa-solid fa-magnifying-glass"></i></b><h3>Transparencia</h3><p>Etiquetas claras y procesos abiertos.</p></div>
+        <div class="card"><b><i class="fa-solid fa-recycle"></i></b><h3>Sustentabilidad</h3><p>Menos plástico y menos desperdicio.</p></div>
+      </div>
+      <h2 style="margin-top:3rem">Nuestro camino</h2>
+      <div class="tl">
+        <div><b>La idea</b><p>Nace la pregunta: ¿y si un snack saludable fuera realmente rico?</p></div>
+        <div><b>Primeras recetas</b><p>Probamos camote, betabel y zanahoria hasta lograr el crujido ideal.</p></div>
+        <div><b>Hoy</b><p>Una familia de sabores que sigue creciendo contigo.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== VISTA: CONTACTO ===== -->
+<div class="view" id="v-contacto">
+  <section class="shop">
+    <div class="wrap">
+      <h2 class="shop-title">Contacto</h2>
+      <p class="shop-lead">Escríbenos, te respondemos pronto.</p>
+      <div class="cgrid">
+        <form class="form" id="contactForm">
+          <input placeholder="Nombre" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <textarea rows="5" placeholder="Tu mensaje" required></textarea>
+          <button class="btn" type="submit">Enviar mensaje</button>
+        </form>
+        <div>
+          <h3 style="margin-bottom:1rem">Preguntas frecuentes</h3>
+          <details><summary>¿Las chips son horneadas o fritas?</summary><p>Horneadas lento, con muy poco aceite.</p></details>
+          <details><summary>¿Tienen gluten?</summary><p>No llevan ingredientes con gluten.</p></details>
+          <details><summary>¿Hacen envíos a todo México?</summary><p>Sí, hacemos envíos a toda la República Mexicana.</p></details>
+          <details><summary>¿Cómo guardo las chips?</summary><p>En un lugar fresco y seco, bien cerradas.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#inicio" class="logo">VEGGIE<span>CRUNCH</span></a>
+        <p>Snacks de vegetales para que comer rico y comer bien vayan de la mano.</p>
+      </div>
+      <div><h4>Navegar</h4><a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#nosotros">Nosotros</a></div>
+      <div><h4>Ayuda</h4><a href="#contacto">Contacto</a><a href="#contacto">Preguntas frecuentes</a><a href="#nosotros">Misión y visión</a></div>
+      <div><h4>Contacto</h4><span>hola@veggiecrunch.mx</span><span>+52 55 0000 0000</span><span>Ciudad de México</span></div>
+    </div>
+    <div class="fsocial">
+      <a class="tt" href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      <a class="ig" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a class="fb" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a class="wa" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div class="copy"><span>© 2026 Veggie Crunch. Todos los derechos reservados.</span><span>Jorge Alam Ayala Olivares · UNITEC</span></div>
+  </div>
+</footer>
+
+<!-- Carrito, login y pago -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <div class="dh"><h3>Tu carrito</h3><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <div class="ship"><small id="shipTxt"></small><div class="meter"><i id="shipBar"></i></div></div>
+  <ul class="clist" id="cartList"></ul>
+  <div class="dt"><span>Total</span><b id="cartTotal">$0.00 MXN</b></div>
+  <button class="btn" id="payBtn">Pagar</button>
+</aside>
+
+<div class="modal" id="loginModal" hidden><div class="box">
+  <button class="x" data-close aria-label="Cerrar">✕</button>
+  <h3>Iniciar sesión</h3>
+  <form class="form" id="loginForm">
+    <input type="email" id="lEmail" placeholder="Correo electrónico" required>
+    <input type="password" placeholder="Contraseña" required minlength="4">
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</div></div>
+
+<div class="modal" id="payModal" hidden><div class="box">
+  <button class="x" data-close aria-label="Cerrar">✕</button>
+  <div id="payStep">
+    <h3>Finalizar compra</h3>
+    <form class="form" id="payForm">
+      <input id="pName" placeholder="Nombre completo" required>
+      <input placeholder="Dirección de envío" required>
+      <select><option>Tarjeta</option><option>OXXO</option><option>Transferencia</option></select>
+      <div class="dt"><span>Total</span><b id="payTotal"></b></div>
+      <button class="btn" id="payGo" type="submit">Confirmar pedido</button>
+    </form>
+  </div>
+  <div id="payOk" hidden class="ok">
+    <i class="fa-solid fa-circle-check"></i><h3>¡Pedido confirmado!</h3>
+    <p class="note">Tu número de pedido es <b id="orderNo"></b>. ¡Gracias por tu compra!</p>
+    <button class="btn" data-close>Cerrar</button>
+  </div>
+</div></div>
+
+<button class="totop" id="toTop" aria-label="Subir"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
