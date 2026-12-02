@@ -355,8 +355,6 @@
     // Footer.
     ctx.font = '32px Jost, sans-serif'; ctx.fillStyle = '#4a0b22';
     ctx.fillText('Canjéalo conmigo, 1 uso y sin caducidad ❤︎', W / 2, 1212);
-    ctx.font = '700 30px "Playfair Display", serif'; ctx.fillStyle = '#9b1b3a';
-    ctx.fillText(`N.º ADVENT-${pad(i)}`, W / 2, 1256);
 
     return new Promise(r => c.toBlob(r, 'image/png'));
   }
