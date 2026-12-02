@@ -1,0 +1,109 @@
+/* Ajusta aquí tamaños, espacios y controles para pantallas pequeñas. */
+@media (max-width: 899.98px) {
+html { -webkit-text-size-adjust: 100%; font-size: clamp(16px, 4.2vw, 18px); }
+
+/* Deja espacio para el HUD arriba y la carretera abajo. */
+.road { height: 12dvh; }
+.stage {
+  inset: calc(env(safe-area-inset-top) + 76px) 0 12dvh;
+  padding: 0 10px 10px;
+  align-items: stretch;
+}
+.city { bottom: 12dvh; }
+.palm { bottom: 9dvh; height: 40dvh; }
+.sun { bottom: 18dvh; }
+.hero { width: min(50vw, 250px); }
+
+/* El contenido empieza arriba; las instrucciones largas se pueden desplazar. */
+.screen {
+  max-width: 600px; height: 100%; max-height: 100%;
+  padding: 18px 14px 20px; gap: 12px;
+  justify-content: space-evenly;
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(25, 227, 210, 0.7) transparent;
+}
+.screen::-webkit-scrollbar { display: block; width: 5px; }
+.screen::-webkit-scrollbar-thumb { background: rgba(25, 227, 210, 0.7); border-radius: 5px; }
+.screen > * { flex: none; }
+.screen::before, .screen::after { display: none; }
+#cover { gap: clamp(16px, 3.5vh, 26px); }
+#cover .lead { max-width: 24ch; }
+
+h2 { font-size: clamp(1.25rem, 5.8vw, 1.6rem); }
+.lead { font-size: 1rem; }
+.logo { font-size: clamp(3.2rem, 19vw, 5.2rem); }
+.tag { font-size: 0.9rem; padding: 7px 14px; }
+
+/* Separa el progreso del dinero/sonido para que siempre quepan en móvil. */
+.hud {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  grid-template-rows: auto auto;
+  grid-template-areas: "radar mid sound" "cash cash cash";
+  gap: 4px 8px;
+  padding: max(8px, env(safe-area-inset-top)) 10px 0;
+}
+.radar { grid-area: radar; width: 38px; height: 38px; }
+.hud-mid { grid-area: mid; align-self: end; min-width: 0; font-size: 0.8rem; }
+.dots { gap: 3px; }
+.dots i { width: clamp(10px, 5vw, 22px); height: 4px; }
+.hud-right { display: contents; }
+.cash { grid-area: cash; justify-self: center; min-width: 5.5em; font-size: clamp(0.85rem, 4vw, 1rem); text-align: center; white-space: nowrap; }
+.snd { grid-area: sound; align-self: center; justify-self: end; width: 34px; height: 34px; }
+
+/* Controles táctiles grandes */
+.btn { min-height: 54px; font-size: 1rem; padding: 12px 20px; width: 100%; max-width: 420px; }
+.pad { gap: 8px; }
+.pad .btn { width: auto; min-width: 64px; padding: 10px 14px; }
+.race-info { min-width: 70px; }
+.row .btn { width: auto; flex: 1 1 140px; }
+.answers .btn { width: auto; max-width: none; }
+.chip { padding: 10px 14px; font-size: 0.95rem; }
+.opts button { min-height: 54px; font-size: 1rem; }
+.q { font-size: 1.15rem; }
+input[type="text"] { font-size: 1rem; padding: 12px; }
+.slide span { flex: 0 0 48px; }
+.slide input[type="text"] { min-width: 0; }
+input[type="range"] { height: 14px; }
+input[type="range"]::-webkit-slider-thumb { width: 34px; height: 34px; }
+.rules li { font-size: 1.02rem; padding: 12px 12px 12px 52px; }
+.rules li::before { width: 30px; height: 30px; margin-top: -15px; line-height: 30px; left: 11px; }
+
+/* Mantiene las áreas de juego proporcionadas y deja ver los botones. */
+.play { flex: 1 1 auto; height: auto; min-height: 180px; max-height: 36dvh; }
+.heart { width: 54px; height: 54px; }
+.race { height: 32dvh; max-height: 280px; }
+#lives { font-size: 1.35rem; }
+.race-msg { font-size: 2rem; }
+.hold { width: clamp(112px, 30vw, 144px); height: clamp(112px, 30vw, 144px); font-size: 1.5rem; }
+.lines-box { min-height: 110px; font-size: 1rem; }
+.paint-stage { padding: 16px 10px 26px; }
+.plate { font-size: 0.95rem; }
+
+/* Final */
+.sign { font-size: clamp(2rem, 11vw, 3rem); }
+.msg { font-size: 1rem; min-height: 5em; }
+.stats b { font-size: 1.2rem; }
+.stats small { font-size: 0.78rem; }
+.scratch { height: 170px; }
+.prize ul { font-size: 0.95rem; }
+.hint { font-size: 0.85rem; }
+
+/* En teléfonos en horizontal o muy bajos se compacta el espacio vertical. */
+@media (max-height: 620px) {
+  .sun { display: none; }
+  .stage { inset: calc(env(safe-area-inset-top) + 72px) 0 10dvh; }
+  .road { height: 10dvh; }
+  .screen { gap: 8px; padding: 12px 12px 16px; }
+  .btn { min-height: 46px; padding: 10px 16px; }
+  .hold { width: 104px; height: 104px; }
+  .lines-box { min-height: 76px; }
+  .play { min-height: 140px; max-height: 30dvh; }
+  .race { height: 26dvh; }
+  .scratch { height: 130px; }
+}
+}
+
+@media (min-width: 900px) {
+  html { font-size: 18px; }
+}

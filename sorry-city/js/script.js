@@ -1,7 +1,8 @@
 "use strict";
 
 /* =========================================================
-   CONFIGURACIÓN: aquí cambias textos, coche y premios
+   Personaliza aquí los textos, respuestas, coche y premios.
+   La estructura y los títulos de pantalla están en index.html.
    ========================================================= */
 const CONFIG = {
   // Foto real (PNG con fondo transparente) del Porsche.
