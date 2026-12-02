@@ -8,6 +8,7 @@ Proyectos web independientes, cada uno en su propia carpeta y con demo en vivo.
 | :---: | :--- | :--- | :---: |
 | 🥕 | **Veggie Crunch Store** | Tienda en línea de snacks de vegetales: catálogo con filtros, búsqueda y orden, carrito guardado en `localStorage` y pago simulado. JavaScript puro, sin frameworks. | [Ver sitio](https://miriamyi01.github.io/Websites/veggie-crunch-store/) |
 | 🏙️ | **Sorry City** | Mini juego web para móvil con estilo GTA: 5 misiones interactivas hechas con Canvas, SVG y animaciones CSS. | [Jugar](https://miriamyi01.github.io/Websites/sorry-city/) |
+| 🎀 | **Calendario de Adviento** | Calendario interactivo de 24 regalos, uno por día, con cuenta regresiva, nieve animada en Canvas, lazos reutilizables en SVG y diseño responsive. | [Abrir](https://miriamyi01.github.io/Websites/advent-calendar/) |
 
 ## Tecnologías que uso 🛠️
 
