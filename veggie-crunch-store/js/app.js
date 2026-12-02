@@ -1,10 +1,10 @@
-/* Veggie Crunch — lógica del sitio */
+/* CUSTOMIZE CONTENT: Edit product details, labels, and messages below; shared theme colors are in css/styles.css. */
 const $ = (s, e = document) => e.querySelector(s);
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const img = i => i.startsWith('http') ? i : `https://images.unsplash.com/${i}?auto=format&fit=crop&w=700&q=75`;
 const money = n => '$' + n.toFixed(2) + ' MXN';
 
-/* p = precio actual, o = precio original (tachado). Quita "o" para sin descuento. */
+/* Product catalog: "p" is the current price and optional "o" is the original crossed-out price. Remove "o" for no discount. */
 const P = [
   { id: 1,  t: 'Favorito',     n: 'Chips de camote',           p: 35,  o: 45,  c: 'chips', i: 'photo-1776145674772-e0b1656d8002' },
   { id: 2,  n: 'Chips de betabel',          p: 35,  c: 'chips', i: 'photo-1777216233792-8a3164ac2ffd' },
@@ -38,7 +38,7 @@ function toast(msg) {
   clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-/* ---------- Vistas (subpáginas por hash) ---------- */
+/* ---------- Views (hash-based subpages) ---------- */
 function counters() {
   $$('[data-n]').forEach(el => {
     const end = +el.dataset.n, t0 = performance.now();
@@ -59,7 +59,7 @@ function route() {
   if (v === 'inicio') counters();
 }
 
-/* ---------- Tienda: filtros, búsqueda y orden ---------- */
+/* ---------- Shop: filters, search, and sorting ---------- */
 function renderShop() {
   const l = P.filter(x => (cat === 'all' || (cat === 'sale' ? x.o : x.c === cat)) && x.n.toLowerCase().includes(q));
   if (sort === 'asc') l.sort((a, b) => a.p - b.p);
@@ -78,7 +78,7 @@ function renderShop() {
   reveal($('#grid'));
 }
 
-/* ---------- Carrito ---------- */
+/* ---------- Cart ---------- */
 const prod = id => P.find(p => p.id === id);
 const total = () => cart.reduce((a, x) => a + x.q * prod(x.id).p, 0);
 function renderCart() {
@@ -110,7 +110,7 @@ function cartAct(a, id) {
   renderCart();
 }
 
-/* ---------- Modales ---------- */
+/* ---------- Modals ---------- */
 function closeAll() {
   $$('.modal').forEach(m => m.hidden = true);
   $('#drawer').classList.remove('open'); $('#shade').classList.remove('on');
@@ -118,7 +118,7 @@ function closeAll() {
 function openM(id) { closeAll(); $('#' + id).hidden = false; }
 function openCart() { closeAll(); $('#drawer').classList.add('open'); $('#shade').classList.add('on'); }
 
-/* ---------- Inicio de sesión ---------- */
+/* ---------- Sign-in ---------- */
 function renderUser() { $('#loginTxt').textContent = user ? 'Salir (' + user.name + ')' : 'Ingresar'; }
 $('#loginBtn').onclick = () => {
   if (user) { user = null; save(); renderUser(); toast('Sesión cerrada'); }
@@ -133,7 +133,7 @@ $('#loginForm').onsubmit = e => {
   if (pending) { pending = false; openPay(); }
 };
 
-/* ---------- Pago ---------- */
+/* ---------- Checkout ---------- */
 function openPay() {
   openM('payModal');
   $('#payStep').hidden = false; $('#payOk').hidden = true;
@@ -154,7 +154,7 @@ $('#payForm').onsubmit = e => {
   }, 1600);
 };
 
-/* ---------- Eventos ---------- */
+/* ---------- Events ---------- */
 $('#cartBtn').onclick = openCart;
 $('#search').oninput = e => { q = e.target.value.toLowerCase().trim(); renderShop(); };
 $('#sort').onchange = e => { sort = e.target.value; renderShop(); };
@@ -170,7 +170,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 addEventListener('hashchange', route);
 
-/* ---------- Animación de entrada (se retira al terminar para no estorbar el hover) ---------- */
+/* ---------- Entrance animation (removed when complete so it does not interfere with hover) ---------- */
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   const el = en.target; el.classList.add('in'); io.unobserve(el);
@@ -184,7 +184,7 @@ function reveal(root = document) {
   });
 }
 
-/* ---------- Barra de progreso, header y botón subir ---------- */
+/* ---------- Progress bar, header, and back-to-top button ---------- */
 addEventListener('scroll', () => {
   const h = document.documentElement;
   $('#bar').style.transform = `scaleX(${scrollY / ((h.scrollHeight - innerHeight) || 1)})`;

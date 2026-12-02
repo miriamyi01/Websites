@@ -1,13 +1,14 @@
 "use strict";
 
 /* =========================================================
-   Personaliza aquí los textos, respuestas, coche y premios.
-   La estructura y los títulos de pantalla están en index.html.
+   CUSTOMIZE CONTENT: Edit the text, answers, car, and rewards in CONFIG below.
+   The page structure and static screen labels are in index.html.
+   Shared theme colors are in css/styles.css.
    ========================================================= */
 const CONFIG = {
-  // Foto real (PNG con fondo transparente) del Porsche.
-  // "mira" = hacia dónde mira el coche en la imagen original: "izquierda" o "derecha".
-  // Si lo ves de espaldas en la carretera, cambia este valor.
+  // Car image (transparent PNG).
+  // "mira" is the direction the car faces in the source image: "izquierda" or "derecha".
+  // Change this value if the car appears reversed on the road.
   coche: {
     img: "https://images.porsche.com/f/285489813253582/5000x1485/6db3418b7b/model-992850-2025-side-shot_f4ca4176a9fc4f82a7d87ee2969ef6e7.png",
     mira: "derecha"
@@ -118,7 +119,7 @@ const CONE = '<svg viewBox="0 0 60 70"><path d="M30 4L50 60H10Z" fill="#ff8a3d" 
 const GOLD = '<svg viewBox="0 0 100 100"><use href="#ico-gold"/></svg>';
 
 /* =========================================================
-   Estado y guardado (para continuar si recarga)
+   State and persistence (resume progress after a reload)
    ========================================================= */
 const KEY = "sorrysite-progreso-v3";
 
@@ -135,7 +136,7 @@ const state = {
 };
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* sin guardado */ }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* Persistence is unavailable. */ }
 }
 
 function load() {
@@ -150,7 +151,7 @@ function load() {
 }
 
 /* =========================================================
-   Audio: efectos y música sintetizada (sin archivos)
+   Audio: sound effects and synthesized music (no audio files)
    ========================================================= */
 let ac = null;
 let master = null;
@@ -187,7 +188,7 @@ function tone(freq, dur = 0.12, type = "triangle", vol = 0.06, delay = 0) {
     g.connect(master);
     o.start(t0);
     o.stop(t0 + dur);
-  } catch (e) { /* ignorar */ }
+  } catch (e) { /* Ignore unsupported audio errors. */ }
 }
 
 const CHORDS = [
@@ -223,7 +224,7 @@ function setSound(on) {
 $("soundBtn").addEventListener("click", () => setSound(!state.sound));
 
 /* =========================================================
-   Efectos visuales en canvas: confeti y fuegos artificiales
+   Canvas visual effects: confetti and fireworks
    ========================================================= */
 const fxCanvas = $("fx");
 const fx = fxCanvas.getContext("2d");
@@ -331,7 +332,7 @@ function fxLoop() {
 }
 
 /* =========================================================
-   Coche real (PNG): crear, orientar, pintar
+   Car image (PNG): create, orient, and paint
    ========================================================= */
 function makeCar(facingRight, extraClass = "") {
   const img = document.createElement("img");
@@ -345,7 +346,7 @@ function makeCar(facingRight, extraClass = "") {
   return img;
 }
 
-// Si la imagen no carga, se muestra un recuadro en lugar de romper el juego
+// Show a fallback box if the car image fails to load.
 document.addEventListener("error", (e) => {
   const t = e.target;
   if (t && t.tagName === "IMG" && t.classList.contains("pcar")) {
@@ -380,7 +381,7 @@ function renderHero() {
 }
 
 /* =========================================================
-   Fondo y tráfico
+   Background and traffic
    ========================================================= */
 function buildBackground() {
   for (let i = 0; i < 50; i++) {
@@ -410,7 +411,7 @@ function spawnTraffic() {
 }
 
 /* =========================================================
-   Navegación entre pantallas
+   Screen navigation
    ========================================================= */
 const ORDER = ["cover", "rules", "m1", "m2", "m3", "m4", "m5", "ask", "win"];
 const TITLES = {
@@ -473,7 +474,7 @@ document.querySelectorAll("[data-next]").forEach((b) => {
 });
 
 /* =========================================================
-   Pantalla de carga y portada
+   Loading screen and cover
    ========================================================= */
 function runBoot() {
   let p = 0;
@@ -525,7 +526,7 @@ function buildRules() {
 }
 
 /* =========================================================
-   Misión 1: atrapar corazones
+   Mission 1: catch hearts
    ========================================================= */
 let m1Points = 0;
 
@@ -583,7 +584,7 @@ function spawnHeart() {
 }
 
 /* =========================================================
-   Misión 2: personalizar el Porsche
+   Mission 2: customize the Porsche
    ========================================================= */
 let paintImg = null;
 
@@ -639,7 +640,7 @@ $("m2Next").addEventListener("click", () => {
 });
 
 /* =========================================================
-   Misión 3: carrera de tres carriles con coches reales
+   Mission 3: three-lane race with car images
    ========================================================= */
 const TARGET_HEARTS = 10;
 let raceToken = 0;
@@ -805,7 +806,7 @@ window.addEventListener("keydown", (e) => {
 });
 
 /* =========================================================
-   Misión 4: examen (solo avanza con la respuesta correcta)
+   Mission 4: quiz (advance only with the correct answer)
    ========================================================= */
 let qIndex = 0;
 let lastFail = "";
@@ -859,7 +860,7 @@ function answer(btn, correct) {
 }
 
 /* =========================================================
-   Misión 5: mantener presionado
+   Mission 5: press and hold
    ========================================================= */
 let holdProg = 0;
 let holding = false;
@@ -900,7 +901,7 @@ $("hold").addEventListener("pointerdown", (e) => { e.preventDefault(); holding =
 });
 
 /* =========================================================
-   Pregunta final
+   Final question
    ========================================================= */
 let noCount = 0;
 
@@ -944,7 +945,7 @@ $("yes").addEventListener("click", () => {
 });
 
 /* =========================================================
-   Final: fuegos artificiales, mensaje y tarjeta para rascar
+   Final: fireworks, message, and scratch card
    ========================================================= */
 async function finale() {
   const token = Symbol("win");
@@ -1043,7 +1044,7 @@ $("btnShare").addEventListener("click", async () => {
       await navigator.clipboard.writeText(location.href);
       $("btnShare").textContent = "Enlace copiado";
     }
-  } catch (e) { /* cancelado */ }
+  } catch (e) { /* The user cancelled sharing. */ }
 });
 
 $("again").addEventListener("click", () => {
@@ -1056,7 +1057,7 @@ $("again").addEventListener("click", () => {
 });
 
 /* =========================================================
-   Inicio
+   Startup
    ========================================================= */
 load();
 if (state.stage === "win") state.stage = "cover";

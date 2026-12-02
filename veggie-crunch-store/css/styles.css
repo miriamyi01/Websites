@@ -1,4 +1,4 @@
-/* ===== Veggie Crunch — estilos ===== */
+/* CUSTOMIZE COLORS: Edit these shared theme variables to change the store palette. */
 :root {
   --bg: #06110b;
   --surface: #0e1d14;
@@ -109,7 +109,7 @@ h2 {
   z-index: 200
 }
 
-/* Botones */
+/* Buttons. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -161,7 +161,7 @@ h2 {
   flex-wrap: wrap
 }
 
-/* Header */
+/* Header. */
 .top {
   position: sticky;
   top: 0;
@@ -296,7 +296,7 @@ h2 {
   transform: translateY(-7px) rotate(-45deg)
 }
 
-/* Vistas y animaciones */
+/* Views and animations. */
 .view {
   display: none
 }
@@ -367,7 +367,7 @@ h2 {
   }
 }
 
-/* Hero */
+/* Hero section. */
 .hero {
   position: relative;
   color: var(--ink);
@@ -471,7 +471,7 @@ h2 {
   animation: pop 3s 1.2s ease-in-out infinite
 }
 
-/* Marquee y estadísticas */
+/* Marquee and statistics. */
 .marquee {
   position: relative;
   z-index: 3;
@@ -526,7 +526,7 @@ h2 {
   color: transparent
 }
 
-/* Secciones */
+/* Content sections. */
 .benefits,
 .process,
 .news,
@@ -664,7 +664,7 @@ details {
   color: #e3f7ea
 }
 
-/* Tienda */
+/* Shop. */
 .shop-title {
   color: var(--green);
   font-weight: 600;
@@ -895,7 +895,7 @@ details {
   padding: 2rem 0
 }
 
-/* Nosotros y contacto */
+/* About and contact. */
 .mv {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -994,7 +994,7 @@ details p {
   margin-top: .6rem
 }
 
-/* Footer */
+/* Footer. */
 footer {
   position: relative;
   background: #040b07;
@@ -1092,7 +1092,7 @@ footer::before {
   font-size: .85rem
 }
 
-/* Carrito, modales, toast */
+/* Cart, modals, and toast. */
 .shade {
   position: fixed;
   inset: 0;

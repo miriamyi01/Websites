@@ -1,11 +1,11 @@
-/* Ajusta aquí tamaños, espacios y controles para pantallas pequeñas. */
+/* CUSTOMIZE LAYOUT: Adjust sizes, spacing, and controls for small screens here. */
 @media (max-width: 899.98px) {
   html {
     -webkit-text-size-adjust: 100%;
     font-size: clamp(16px, 4.2vw, 18px);
   }
 
-  /* Deja espacio para el HUD arriba y la carretera abajo. */
+  /* Keep space for the HUD above and the road below. */
   .road {
     height: 12dvh;
   }
@@ -33,7 +33,7 @@
     width: min(50vw, 250px);
   }
 
-  /* El contenido empieza arriba; las instrucciones largas se pueden desplazar. */
+  /* Align content to the top and allow long instructions to scroll. */
   .screen {
     max-width: 600px;
     height: 100%;
@@ -91,7 +91,7 @@
     padding: 7px 14px;
   }
 
-  /* Separa el progreso del dinero/sonido para que siempre quepan en móvil. */
+  /* Keep progress, cash, and sound controls visible on mobile. */
   .hud {
     display: grid;
     grid-template-columns: 38px minmax(0, 1fr) 38px;
@@ -144,7 +144,7 @@
     height: 34px;
   }
 
-  /* Controles táctiles grandes */
+  /* Large touch controls. */
   .btn {
     min-height: 54px;
     font-size: 1rem;
@@ -226,7 +226,7 @@
     left: 11px;
   }
 
-  /* Mantiene las áreas de juego proporcionadas y deja ver los botones. */
+  /* Keep game areas proportional while leaving the buttons visible. */
   .play {
     flex: 1 1 auto;
     height: auto;
@@ -271,7 +271,7 @@
     font-size: 0.95rem;
   }
 
-  /* Final */
+  /* Final screen. */
   .sign {
     font-size: clamp(2rem, 11vw, 3rem);
   }
@@ -301,7 +301,7 @@
     font-size: 0.85rem;
   }
 
-  /* En teléfonos en horizontal o muy bajos se compacta el espacio vertical. */
+  /* Compact vertical spacing on landscape or short screens. */
   @media (max-height: 620px) {
     .sun {
       display: none;

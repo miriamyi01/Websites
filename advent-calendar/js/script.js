@@ -1,10 +1,12 @@
 (() => {
-  // ====== CONFIG ======
-  const START = new Date(2026, 11, 1);   // Día 1 = 1 de diciembre de 2026, el último es el 24
+  // ====== CUSTOMIZE CONTENT AND DATES ======
+  // Edit START, GIFTS, DAILY, PRE_MESSAGE, FINAL_MESSAGE, and PATIENCE to personalize the calendar.
+  // Keep 24 entries in GIFTS and DAILY, in matching day order. PATIENCE supports the {d} date placeholder.
+  const START = new Date(2026, 11, 1);   // Day 1 is December 1, 2026; the last day is December 24.
   const TOTAL = 24;
   const params = new URLSearchParams(location.search);
-  // VISTA PREVIA: true = ves TODOS los regalos abiertos (no se guarda nada).
-  // Para ver todo abierto al probar, abre la página con ?preview=1
+  // PREVIEW: true shows every gift as open without saving progress.
+  // To preview all gifts, open the page with ?preview=1.
   const PREVIEW_DEFAULT = false;
   const PREVIEW = params.has('preview') ? params.get('preview') !== '0' : PREVIEW_DEFAULT;
   const KEY = 'advent-calendar-2026';
@@ -36,7 +38,7 @@
     ['💝','Mi promesa','Hoy es Nochebuena y mi mejor regalo eres tú. Te prometo otro año a tu lado. Te amo, mi vida.'],
   ];
 
-  // Mensaje bonito de cada día (aparece debajo del título)
+  // Customize one daily message per calendar day; these appear below the title.
   const DAILY = [
     'Empezamos, mi amor. Cada día de diciembre guardará un poquito de ti y de mí.',
     'Mi niño hermoso, contigo hasta el invierno se siente calentito.',
@@ -66,7 +68,7 @@
   const PRE_MESSAGE = 'Mañana empieza la magia, mi amor. Prepárate para 24 sorpresas.';
   const FINAL_MESSAGE = 'Gracias por esta Navidad, mi niño hermoso. Te amo muchísimo.';
 
-  // Avisos de paciencia (cada vez sale uno distinto)
+  // Customize the messages shown when someone tries to open a future gift.
   const PATIENCE = [
     { e: '🎀', t: 'Un poquito de paciencia, mi amor', s: 'Este regalito se abre el {d}.' },
     { e: '🌸', t: 'Lo bonito también sabe esperar', s: 'Vuelve el {d}, mi niño hermoso.' },
@@ -82,7 +84,7 @@
 
 
 
-  // Importancia del regalo => tamaño de la caja (s = chica, m = ancha, l = grande)
+  // Gift importance controls card size (s = small, m = medium, l = large).
   const SIZE = { 4:'m', 5:'m', 11:'m', 15:'m', 17:'m', 22:'m', 14:'l', 19:'l', 23:'l', 24:'l' };
   const THICK = { s: 14, m: 17, l: 24 };
   const SIZE_NAME = { s: 'small', m: 'medium', l: 'large' };
@@ -97,7 +99,7 @@
   // ====== HELPERS ======
   const $ = s => document.querySelector(s);
   const cal = $('#calendar'), modal = $('#modal'), toastEl = $('#toast'), status = $('#status');
-  const override = new URLSearchParams(location.search).get('date'); // test: ?date=2026-12-10
+  const override = new URLSearchParams(location.search).get('date'); // Test with ?date=2026-12-10.
   const now = () => {
     if (override) { const [y, m, d] = override.split('-').map(Number); return new Date(y, m - 1, d, 12); }
     return new Date();
@@ -105,7 +107,7 @@
   const sod = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const rawDay = () => Math.round((sod(now()) - START) / 864e5) + 1;
   const MAXKEY = KEY + '-maxday';
-  // guarda en el dispositivo el día más avanzado visto, para que los días perdidos no se reabran si cambian la fecha
+  // Store the latest day seen so missed gifts stay closed if the device date changes.
   const dayNum = () => {
     const d = rawDay();
     if (PREVIEW || override) return d;
@@ -128,7 +130,7 @@
     toastEl.classList.add('is-visible');
     clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
   }
-  // paciencia: mensaje y reacción de la caja distintos cada vez
+  // Choose a different patience message and gift reaction each time.
   let lastWait = -1, lastFx = -1;
   const pick = (len, last) => { let k; do k = Math.random() * len | 0; while (k === last && len > 1); return k; };
   function wait(el, i) {
@@ -143,8 +145,8 @@
     el.classList.remove('is-shaking'); void el.offsetWidth; el.classList.add('is-shaking');
     toast('Este regalito ya pasó', 'Se abría el ' + label(i) + ' y se quedó sin abrir, mi amor.', '🔒');
   }
-  // mensaje bonito bajo el título
-  // estado del día en 2 párrafos; el de abajo en negritas
+  // Set the daily message below the title.
+  // Show the day status in two paragraphs, with the second one in bold.
   function setStatus(top, bottom) {
     status.innerHTML = '';
     const p1 = document.createElement('p'), p2 = document.createElement('p'), b = document.createElement('strong');
@@ -158,7 +160,7 @@
     msgEl.classList.remove('is-changing'); void msgEl.offsetWidth; msgEl.classList.add('is-changing');
   }
 
-  // ====== DISTRIBUCIÓN SIN HUECOS ======
+  // ====== GAP-FREE GRID LAYOUT ======
   const DIMS = { s: [1, 1], m: [2, 1], l: [2, 2] };
   const gridCols = () => getComputedStyle(cal).gridTemplateColumns.split(' ').length;
   function pack(list, C) {
@@ -170,7 +172,7 @@
       search: for (let r = 0; ; r++) for (let c = 0; c < C; c++) if (free(r, c, it.w, it.h)) { it.r = r; it.c = c; break search; }
       mark(it);
     }
-    // los huecos que queden se rellenan estirando a la caja vecina
+    // Fill any remaining gaps by expanding a neighboring card.
     for (let guard = 0, moved = true; moved && guard < 80; guard++) {
       moved = false;
       for (let r = 0; r < occ.length; r++) for (let c = 0; c < C; c++) {
@@ -185,7 +187,7 @@
 
   // ====== RENDER ======
   let lastCols = 0;
-  const previewOpened = new Set(); // en vista previa no se guarda nada
+  const previewOpened = new Set(); // Preview progress is not saved.
   let previewDay = 1;
   function render() {
     const n = dayNum(), done = PREVIEW ? [...previewOpened] : load();
@@ -231,8 +233,8 @@
     burst(e.clientX, e.clientY, 10);
     if (!PREVIEW && i !== n) {
       if (i < n) {
-        if (load().includes(i)) return openGift(i, el); // ya abierto: se puede volver a ver
-        return missedGift(el, i);                        // no lo abrió a tiempo: bloqueado
+        if (load().includes(i)) return openGift(i, el); // Previously opened gifts can be viewed again.
+        return missedGift(el, i);                        // Missed gifts stay locked.
       }
       return wait(el, i);
     }
@@ -262,10 +264,10 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 
-  // ====== CUPÓN (imagen PNG) ======
+  // ====== COUPON (PNG IMAGE) ======
   let current = null;
 
-  // Lazo como imagen (el canvas no entiende var(--rib), por eso el color va directo)
+  // Draw the bow as an image because canvas cannot resolve the CSS var(--rib) value.
   const bowImage = async (color = '#c42040') => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 98" width="456" height="392"><g fill="${color}">
       <path d="M54 42.5L7 77.5C6 82 5 88 5 91.8L58.5 44Z"/>
@@ -282,7 +284,7 @@
     return img;
   };
 
-  // Texto con salto de línea automático
+  // Wrap text automatically.
   const wrapText = (ctx, text, x, y, maxW, lh) => {
     let line = '';
     for (const w of text.split(' ')) {
@@ -296,30 +298,30 @@
 
   async function couponPNG(i) {
     const [emoji, title, text] = GIFTS[i - 1];
-    // espera a que carguen las fuentes de Google antes de dibujar
+    // Wait for Google Fonts to load before drawing.
     await Promise.all(['88px Yellowtail', '700 40px "Playfair Display"', '40px Jost', '500 36px Jost'].map(f => document.fonts.load(f)));
     const W = 1080, H = 1350, c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
     const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
 
-    // fondo vino
+    // Wine-colored background.
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#2a0614'); g.addColorStop(.5, '#45091f'); g.addColorStop(1, '#2b0716');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // brillo rosa suave
+    // Soft pink glow.
     const glow = ctx.createRadialGradient(W * .2, 0, 0, W * .2, 0, 700);
     glow.addColorStop(0, 'rgba(212,82,122,.35)'); glow.addColorStop(1, 'rgba(212,82,122,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
 
-    // tarjeta crema con doble borde
+    // Cream card with a double border.
     rr(70, 200, W - 140, H - 290, 56);
     ctx.fillStyle = '#fff4ee'; ctx.fill();
     ctx.lineWidth = 6; ctx.strokeStyle = '#f1d3a0'; ctx.stroke();
     rr(94, 224, W - 188, H - 338, 40);
     ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(155,27,58,.35)'; ctx.stroke();
 
-    // lazo
+    // Bow.
     const bow = await bowImage('#c42040');
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
@@ -327,7 +329,7 @@
     ctx.restore();
 
     ctx.textAlign = 'center';
-    // etiqueta
+    // Gift label.
     ctx.font = '500 34px Jost, sans-serif';
     const lab = `Regalo #${i} · ${label(i)}`;
     const lw = ctx.measureText(lab).width + 70;
@@ -335,22 +337,22 @@
     ctx.fillStyle = 'rgba(155,27,58,.1)'; ctx.fill();
     ctx.fillStyle = '#9b1b3a'; ctx.fillText(lab, W / 2, 512);
 
-    // emoji
+    // Emoji.
     ctx.font = '190px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     ctx.fillStyle = '#000'; ctx.fillText(emoji, W / 2, 740);
 
-    // título y descripción
+    // Title and description.
     ctx.font = '92px Yellowtail, cursive';
     ctx.fillStyle = '#9b1b3a'; ctx.fillText(title, W / 2, 880);
     ctx.font = '40px Jost, sans-serif';
     ctx.fillStyle = '#4a0b22';
     wrapText(ctx, text, W / 2, 960, 760, 58);
 
-    // línea punteada tipo cupón
+    // Dotted coupon line.
     ctx.setLineDash([14, 12]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(155,27,58,.45)';
     ctx.beginPath(); ctx.moveTo(150, 1160); ctx.lineTo(W - 150, 1160); ctx.stroke(); ctx.setLineDash([]);
 
-    // pie
+    // Footer.
     ctx.font = '32px Jost, sans-serif'; ctx.fillStyle = '#4a0b22';
     ctx.fillText('Canjéalo conmigo, 1 uso y sin caducidad ❤︎', W / 2, 1212);
     ctx.font = '700 30px "Playfair Display", serif'; ctx.fillStyle = '#9b1b3a';
@@ -366,12 +368,12 @@
     try {
       const blob = await couponPNG(current);
       const file = new File([blob], `cupon-${pad(current)}.png`, { type: 'image/png' });
-      // en celular: hoja de compartir con "Guardar imagen"
+      // On mobile, offer the share sheet with a "Save image" option.
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], title: 'Mi cupón de adviento' }); return; }
         catch (e) { if (e.name === 'AbortError') return; }
       }
-      // escritorio / respaldo: descarga directa
+      // On desktop or as a fallback, download the image directly.
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = file.name;
       document.body.appendChild(a); a.click(); a.remove();
@@ -384,9 +386,9 @@
     }
   });
 
-  // ====== CUENTA REGRESIVA ======
+  // ====== COUNTDOWN ======
   function tick() {
-    // en vista previa también se muestra, con la fecha real, para poder ajustarla
+    // Preview mode also uses the real date so the countdown can be checked.
     const n = PREVIEW ? rawDay() : dayNum(), box = $('#countdown');
     if (n > TOTAL) { box.hidden = true; return; }
     const t = n < 1 ? START : new Date(now().getFullYear(), now().getMonth(), now().getDate() + 1);
@@ -401,7 +403,7 @@
   }
   setInterval(tick, 1000);
 
-  // ====== NIEVE SUAVE Y CONFETI ======
+  // ====== SOFT SNOW AND CONFETTI ======
   const cv = $('#snow-canvas'), ctx = cv.getContext('2d');
   let W, H, flakes = [], bits = [];
   const COLORS = ['#ffe1e6', '#f4a3b8', '#d4527a', '#f1d3a0', '#ffffff'];
@@ -411,7 +413,7 @@
   }
   addEventListener('resize', size); size();
   const mkFlake = top => {
-    const r = .8 + Math.random() * 2.6; // tamaños, velocidades y transparencias distintas
+    const r = .8 + Math.random() * 2.6; // Vary flake size, speed, and opacity.
     return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r, v: .25 + r * .2,
       a: .25 + Math.random() * .45, d: Math.random() * 6.3 };
   };
@@ -443,7 +445,7 @@
     requestAnimationFrame(loop);
   })();
 
-  // ====== ARRANQUE DIRECTO AL CALENDARIO ======
+  // ====== START THE CALENDAR ======
   document.body.classList.add('is-ready');
   render();
   addEventListener('resize', () => { if (gridCols() !== lastCols) render(); });

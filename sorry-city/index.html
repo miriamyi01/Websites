@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- Ajustes para teléfonos en css/mobile.css. -->
+  <!-- CUSTOMIZE LAYOUT: Mobile-specific layout adjustments are in css/mobile.css. -->
   <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
 
-<!-- Iconos reutilizables -->
+<!-- CUSTOMIZE COLORS: Edit these reusable icon gradients; the shared palette is in css/styles.css. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1">
@@ -43,7 +43,7 @@
 
 <div class="app" id="app">
 
-  <!-- FONDO -->
+  <!-- Background. -->
   <div class="stars" id="stars"></div>
   <div class="sun"></div>
   <div class="city" id="city"></div>
@@ -51,14 +51,14 @@
   <svg class="palm pr" viewBox="0 0 200 400" aria-hidden="true"><use href="#palm"/></svg>
   <div class="siren" id="siren"></div>
 
-  <!-- PANTALLA DE CARGA -->
+  <!-- Loading screen. -->
   <section id="boot">
     <h1 class="logo">JORGE<span>VI</span></h1>
     <div class="loader"><i id="bootBar"></i></div>
     <p class="boot-tip" id="bootTip">Cargando…</p>
   </section>
 
-  <!-- HUD -->
+  <!-- Heads-up display. -->
   <header class="hud hidden" id="hud">
     <div class="radar"><i></i></div>
     <div class="hud-mid">
@@ -71,10 +71,10 @@
     </div>
   </header>
 
-  <!-- Cambia aquí los títulos y textos visibles de cada pantalla. -->
+  <!-- CUSTOMIZE TEXT: Edit the visible screen titles, labels, and button text in this main section. -->
   <main class="stage hidden" id="stage">
 
-    <!-- PORTADA -->
+    <!-- Cover screen. -->
     <section class="screen" id="cover">
       <p class="tag">Esto es para ti</p>
       <h1 class="logo">JORGE<span>VI</span></h1>
@@ -83,14 +83,14 @@
       <button class="btn ghost hidden" id="btnContinue">Continuar donde me quedé</button>
     </section>
 
-    <!-- REGLAS -->
+    <!-- Game rules. -->
     <section class="screen" id="rules">
       <h2>Reglas del juego</h2>
       <ol class="rules" id="rulesList"></ol>
       <button class="btn primary" data-next="m1">Entendido, vamos</button>
     </section>
 
-    <!-- MISIÓN 1 -->
+    <!-- Mission 1. -->
     <section class="screen" id="m1">
       <h2>Atrapa los corazones</h2>
       <p class="lead">Los dorados valen 3. Junta 12 puntos.</p>
@@ -99,7 +99,7 @@
       <p class="count"><b id="c1">0</b> / 12</p>
     </section>
 
-    <!-- MISIÓN 2 -->
+    <!-- Mission 2. -->
     <section class="screen" id="m2">
       <h2>Arma tu Porsche</h2>
       <p class="lead">Elige el color y escribe tu placa.</p>
@@ -121,7 +121,7 @@
       <button class="btn primary" id="m2Next" disabled>Guardar en el garage</button>
     </section>
 
-    <!-- MISIÓN 3 -->
+    <!-- Mission 3. -->
     <section class="screen" id="m3">
       <h2>Carrera nocturna</h2>
       <p class="lead">Junta 10 corazones y esquiva los conos.</p>
@@ -133,7 +133,7 @@
       </div>
     </section>
 
-    <!-- MISIÓN 4 -->
+    <!-- Mission 4. -->
     <section class="screen" id="m4">
       <h2>Examen de novios</h2>
       <p class="lead" id="qn"></p>
@@ -142,7 +142,7 @@
       <p class="fb" id="fb"></p>
     </section>
 
-    <!-- MISIÓN 5 -->
+    <!-- Mission 5. -->
     <section class="screen" id="m5">
       <h2>Mantén presionado</h2>
       <p class="lead">No sueltes hasta llegar al 100%.</p>
@@ -150,7 +150,7 @@
       <button class="hold" id="hold" aria-label="Mantener presionado"><span id="pct">0%</span></button>
     </section>
 
-    <!-- PREGUNTA FINAL -->
+    <!-- Final question. -->
     <section class="screen" id="ask">
       <h2 class="big2">¿Me perdonas?</h2>
       <p class="lead" id="status">Última misión.</p>
@@ -160,7 +160,7 @@
       </div>
     </section>
 
-    <!-- FINAL -->
+    <!-- Final screen. -->
     <section class="screen" id="win">
       <h2 class="big2 glow">Misión cumplida</h2>
       <div class="sign" id="sign">TE AMO</div>
@@ -186,7 +186,7 @@
 
   </main>
 
-  <!-- CARRETERA -->
+  <!-- Road. -->
   <div class="road">
     <div class="lines"></div>
     <div id="traffic"></div>
@@ -196,7 +196,7 @@
     </div>
   </div>
 
-  <!-- MISIÓN COMPLETADA -->
+  <!-- Mission complete. -->
   <div id="passed" class="hidden">
     <h2 class="passed-t">MISIÓN COMPLETADA</h2>
     <p class="passed-s" id="pSub"></p>
