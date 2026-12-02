@@ -350,10 +350,10 @@
 
     // Dotted coupon line.
     ctx.setLineDash([14, 12]); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(155,27,58,.45)';
-    ctx.beginPath(); ctx.moveTo(150, 1160); ctx.lineTo(W - 150, 1160); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(150, 1125); ctx.lineTo(W - 150, 1125); ctx.stroke(); ctx.setLineDash([]);
 
     // Footer.
-    ctx.font = 'italic 28px Jost, sans-serif'; ctx.fillStyle = '#4a0b22';
+    ctx.font = 'italic 26px Jost, sans-serif'; ctx.fillStyle = '#4a0b22';
     ctx.fillText('Canjéalo conmigo, 1 uso y sin caducidad', W / 2, 1190);
 
     return new Promise(r => c.toBlob(r, 'image/png'));
