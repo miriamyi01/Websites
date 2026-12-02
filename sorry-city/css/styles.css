@@ -38,15 +38,13 @@ body {
   inset: 0;
   height: 100dvh;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #140633 0%,
-    #3a1170 26%,
-    #b3187f 52%,
-    #ff4f6d 68%,
-    #ff8a3d 82%,
-    #ffd23f 100%
-  );
+  background: linear-gradient(180deg,
+      #140633 0%,
+      #3a1170 26%,
+      #b3187f 52%,
+      #ff4f6d 68%,
+      #ff8a3d 82%,
+      #ffd23f 100%);
 }
 
 /* =========================================================
@@ -67,8 +65,13 @@ body {
 }
 
 @keyframes twinkle {
-  from { opacity: 0.1; }
-  to { opacity: 0.9; }
+  from {
+    opacity: 0.1;
+  }
+
+  to {
+    opacity: 0.9;
+  }
 }
 
 .sun {
@@ -80,21 +83,21 @@ body {
   border-radius: 50%;
   transform: translateX(-50%);
   background:
-    repeating-linear-gradient(
-      180deg,
+    repeating-linear-gradient(180deg,
       transparent 0 60%,
       rgba(91, 26, 143, 0.8) 60% 65%,
       transparent 65% 73%,
       rgba(91, 26, 143, 0.9) 73% 80%,
-      transparent 80% 88%
-    ),
+      transparent 80% 88%),
     linear-gradient(180deg, #ffd23f, #ff2e93);
   box-shadow: 0 0 110px rgba(255, 138, 61, 0.8);
   animation: sunFloat 7s ease-in-out infinite;
 }
 
 @keyframes sunFloat {
-  50% { transform: translate(-50%, -10px); }
+  50% {
+    transform: translate(-50%, -10px);
+  }
 }
 
 .city {
@@ -126,12 +129,24 @@ body {
   z-index: 1;
 }
 
-.pl { left: -9%; }
-.pr { right: -9%; scale: -1 1; animation-delay: 1.5s; }
+.pl {
+  left: -9%;
+}
+
+.pr {
+  right: -9%;
+  scale: -1 1;
+  animation-delay: 1.5s;
+}
 
 @keyframes sway {
-  from { rotate: -2deg; }
-  to { rotate: 2deg; }
+  from {
+    rotate: -2deg;
+  }
+
+  to {
+    rotate: 2deg;
+  }
 }
 
 .siren {
@@ -144,10 +159,14 @@ body {
   animation: sirenFlip 0.5s steps(2) infinite;
 }
 
-.siren.on { opacity: 1; }
+.siren.on {
+  opacity: 1;
+}
 
 @keyframes sirenFlip {
-  50% { transform: scaleX(-1); }
+  50% {
+    transform: scaleX(-1);
+  }
 }
 
 /* =========================================================
@@ -176,7 +195,9 @@ body {
 }
 
 @keyframes dash {
-  to { background-position: -58px 0; }
+  to {
+    background-position: -58px 0;
+  }
 }
 
 .hero {
@@ -188,7 +209,9 @@ body {
 }
 
 @keyframes bob {
-  50% { transform: translateY(-2px); }
+  50% {
+    transform: translateY(-2px);
+  }
 }
 
 .hero::after {
@@ -318,7 +341,9 @@ body {
 }
 
 @keyframes sweep {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .hud-mid {
@@ -412,7 +437,9 @@ body {
   animation: screenIn 0.6s cubic-bezier(0.2, 1.2, 0.3, 1) both;
 }
 
-.screen.hidden { display: none !important; }
+.screen.hidden {
+  display: none !important;
+}
 
 #win {
   overflow-y: auto;
@@ -421,12 +448,19 @@ body {
   scrollbar-width: none;
 }
 
-#win::-webkit-scrollbar { display: none; }
+#win::-webkit-scrollbar {
+  display: none;
+}
 
-#win > * { flex: none; }
+#win>* {
+  flex: none;
+}
 
 @keyframes screenIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
 }
 
 h2 {
@@ -434,7 +468,9 @@ h2 {
   text-shadow: 0 3px 0 rgba(255, 46, 147, 0.55);
 }
 
-.big2 { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+.big2 {
+  font-size: clamp(1.8rem, 9vw, 2.5rem);
+}
 
 .glow {
   color: var(--yellow);
@@ -473,9 +509,21 @@ h2 {
 }
 
 @keyframes glitch {
-  0%, 92%, 100% { transform: none; }
-  94% { transform: translate(-4px, 2px); text-shadow: 4px 0 var(--teal), -4px 0 var(--pink); }
-  96% { transform: translate(4px, -2px); }
+
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+
+  94% {
+    transform: translate(-4px, 2px);
+    text-shadow: 4px 0 var(--teal), -4px 0 var(--pink);
+  }
+
+  96% {
+    transform: translate(4px, -2px);
+  }
 }
 
 /* =========================================================
@@ -493,8 +541,13 @@ h2 {
   transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.3s;
 }
 
-.btn:active { transform: scale(0.95); }
-.btn:disabled { opacity: 0.35; }
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+}
 
 .btn:focus-visible,
 .hold:focus-visible,
@@ -557,15 +610,27 @@ h2 {
 }
 
 @keyframes megaIn {
-  from { clip-path: circle(0); }
-  to { clip-path: circle(150%); }
+  from {
+    clip-path: circle(0);
+  }
+
+  to {
+    clip-path: circle(150%);
+  }
 }
 
-.shake { animation: shake 0.4s; }
+.shake {
+  animation: shake 0.4s;
+}
 
 @keyframes shake {
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
+  25% {
+    transform: translateX(-8px);
+  }
+
+  75% {
+    transform: translateX(8px);
+  }
 }
 
 /* =========================================================
@@ -605,7 +670,9 @@ h2 {
   text-align: center;
 }
 
-.rules b { color: var(--yellow); }
+.rules b {
+  color: var(--yellow);
+}
 
 /* =========================================================
    Misión 1
@@ -632,8 +699,14 @@ h2 {
   filter: drop-shadow(0 0 10px rgba(255, 46, 147, 0.8));
 }
 
-.heart.gold { filter: drop-shadow(0 0 14px rgba(255, 210, 63, 1)); }
-.heart svg { width: 100%; height: 100%; }
+.heart.gold {
+  filter: drop-shadow(0 0 14px rgba(255, 210, 63, 1));
+}
+
+.heart svg {
+  width: 100%;
+  height: 100%;
+}
 
 .pop {
   position: absolute;
@@ -644,7 +717,10 @@ h2 {
 }
 
 @keyframes popUp {
-  to { transform: translateY(-40px); opacity: 0; }
+  to {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
 }
 
 .bar {
@@ -727,7 +803,11 @@ h2 {
   font-size: 0.9rem;
 }
 
-.slide span { width: 48px; text-align: left; color: var(--yellow); }
+.slide span {
+  width: 48px;
+  text-align: left;
+  color: var(--yellow);
+}
 
 input[type="range"] {
   flex: 1;
@@ -778,11 +858,9 @@ input[type="text"] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    transparent 32%, rgba(255, 210, 63, 0.55) 32% 33%,
-    transparent 33% 65%, rgba(255, 210, 63, 0.55) 65% 66%,
-    transparent 66%
-  );
+  background: linear-gradient(transparent 32%, rgba(255, 210, 63, 0.55) 32% 33%,
+      transparent 33% 65%, rgba(255, 210, 63, 0.55) 65% 66%,
+      transparent 66%);
 }
 
 .race.hit {
@@ -790,15 +868,31 @@ input[type="text"] {
   animation: shake 0.3s;
 }
 
-.rp, .ri {
+.rp,
+.ri {
   position: absolute;
   transform: translateY(-50%);
 }
 
-.rp { width: 28%; left: 3%; transition: top 0.15s; z-index: 2; }
-.ri { z-index: 1; }
-.ri svg { display: block; width: 100%; }
-.ri .pcar { filter: none; }
+.rp {
+  width: 28%;
+  left: 3%;
+  transition: top 0.15s;
+  z-index: 2;
+}
+
+.ri {
+  z-index: 1;
+}
+
+.ri svg {
+  display: block;
+  width: 100%;
+}
+
+.ri .pcar {
+  filter: none;
+}
 
 .race-msg {
   position: absolute;
@@ -815,7 +909,11 @@ input[type="text"] {
   color: var(--yellow);
 }
 
-.race-msg p { font: 500 1rem Rubik; color: var(--text); padding: 0 16px; }
+.race-msg p {
+  font: 500 1rem Rubik;
+  color: var(--text);
+  padding: 0 16px;
+}
 
 .pad {
   display: flex;
@@ -823,7 +921,10 @@ input[type="text"] {
   gap: 14px;
 }
 
-.pad .btn { min-width: 64px; padding: 12px 22px; }
+.pad .btn {
+  min-width: 64px;
+  padding: 12px 22px;
+}
 
 .race-info {
   display: flex;
@@ -832,7 +933,11 @@ input[type="text"] {
   min-width: 90px;
 }
 
-#lives { letter-spacing: 4px; color: var(--pink); font-size: 1.1rem; }
+#lives {
+  letter-spacing: 4px;
+  color: var(--pink);
+  font-size: 1.1rem;
+}
 
 /* =========================================================
    Misión 4: examen
@@ -895,7 +1000,10 @@ input[type="text"] {
   transition: 0.6s;
 }
 
-.lines-box p.on { opacity: 1; transform: none; }
+.lines-box p.on {
+  opacity: 1;
+  transform: none;
+}
 
 .hold {
   position: relative;
@@ -921,7 +1029,9 @@ input[type="text"] {
   background: var(--night);
 }
 
-.hold span { position: relative; }
+.hold span {
+  position: relative;
+}
 
 /* =========================================================
    Final
@@ -939,8 +1049,20 @@ input[type="text"] {
 }
 
 @keyframes neon {
-  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
-  20%, 63% { opacity: 0.55; }
+
+  0%,
+  18%,
+  22%,
+  62%,
+  64%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  63% {
+    opacity: 0.55;
+  }
 }
 
 .msg {
@@ -961,8 +1083,16 @@ input[type="text"] {
   background: rgba(255, 255, 255, 0.09);
 }
 
-.stats b { display: block; font: 400 1.15rem "Bowlby One"; color: var(--yellow); }
-.stats small { font-size: 0.7rem; color: var(--mute); }
+.stats b {
+  display: block;
+  font: 400 1.15rem "Bowlby One";
+  color: var(--yellow);
+}
+
+.stats small {
+  font-size: 0.7rem;
+  color: var(--mute);
+}
 
 .scratch {
   position: relative;
@@ -987,7 +1117,10 @@ input[type="text"] {
   background: linear-gradient(135deg, var(--purple), var(--pink));
 }
 
-.prize small { color: var(--yellow); font-weight: 700; }
+.prize small {
+  color: var(--yellow);
+  font-weight: 700;
+}
 
 .prize ul {
   list-style: none;
@@ -1035,11 +1168,24 @@ input[type="text"] {
 }
 
 @keyframes slam {
-  from { transform: scale(4); opacity: 0; }
+  from {
+    transform: scale(4);
+    opacity: 0;
+  }
 }
 
-.passed-s { max-width: 300px; font: 700 1.05rem/1.4 Rubik; color: var(--teal); animation: screenIn 0.6s 0.4s both; }
-.passed-p { font: 400 1.6rem "Bowlby One"; color: #8cff8c; animation: screenIn 0.6s 0.7s both; }
+.passed-s {
+  max-width: 300px;
+  font: 700 1.05rem/1.4 Rubik;
+  color: var(--teal);
+  animation: screenIn 0.6s 0.4s both;
+}
+
+.passed-p {
+  font: 400 1.6rem "Bowlby One";
+  color: #8cff8c;
+  animation: screenIn 0.6s 0.7s both;
+}
 
 #fx {
   position: absolute;
@@ -1058,32 +1204,69 @@ input[type="text"] {
   animation: fall linear forwards;
 }
 
-.fall svg { width: 100%; display: block; }
+.fall svg {
+  width: 100%;
+  display: block;
+}
 
 @keyframes fall {
-  to { transform: translateY(115dvh) rotate(300deg); }
+  to {
+    transform: translateY(115dvh) rotate(300deg);
+  }
 }
 
 /* =========================================================
    Responsive y accesibilidad
    ========================================================= */
 @media (max-height: 700px) {
-  h2 { font-size: 1.3rem; }
-  .hold { width: 96px; height: 96px; }
-  .lines-box { min-height: 120px; }
-  .sun { display: none; }
-  .msg { min-height: 5.2em; font-size: 0.92rem; }
-  .scratch { height: 140px; }
-  .rules li { padding-top: 7px; padding-bottom: 7px; font-size: 0.85rem; }
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .hold {
+    width: 96px;
+    height: 96px;
+  }
+
+  .lines-box {
+    min-height: 120px;
+  }
+
+  .sun {
+    display: none;
+  }
+
+  .msg {
+    min-height: 5.2em;
+    font-size: 0.92rem;
+  }
+
+  .scratch {
+    height: 140px;
+  }
+
+  .rules li {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 0.85rem;
+  }
 }
 
 @media (min-width: 700px) {
-  .screen { padding: 28px 26px; }
-  .hero { width: 300px; }
+  .screen {
+    padding: 28px 26px;
+  }
+
+  .hero {
+    width: 300px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01s !important;

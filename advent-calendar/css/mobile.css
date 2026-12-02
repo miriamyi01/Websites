@@ -1,0 +1,122 @@
+@media (max-width:640px) {
+    .advent-calendar {
+        padding: 12px 12px 32px
+    }
+
+    .advent-title {
+        font-size: 40px;
+        line-height: 1.15
+    }
+
+    .advent-title__br {
+        display: inline
+    }
+
+    .advent-dedication {
+        font-size: 30px
+    }
+
+    .advent-calendar__message {
+        font-size: 17px;
+        min-height: 48px
+    }
+
+    .advent-rules--desktop {
+        display: none
+    }
+
+    .advent-rules--mobile {
+        display: inline
+    }
+
+    .advent-signature {
+        margin-top: 25px;
+        font-size: 15px
+    }
+
+    .advent-calendar__header {
+        margin-bottom: 20px
+    }
+
+    .advent-header-bow {
+        width: 78px
+    }
+
+    /* 2 columnas: regalos grandes y bien repartidos */
+    .advent-calendar__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: calc((100vw - 36px) / 2 * .92);
+        gap: 12px;
+        padding-top: 14px
+    }
+
+    .advent-card {
+        --tw: 96px;
+        --th: 92px;
+        --nf: 40px;
+        --lift: 36px;
+        border-radius: 20px
+    }
+
+    .advent-card.advent-card--medium {
+        --tw: 150px
+    }
+
+    .advent-card.advent-card--large {
+        --tw: 150px;
+        --th: 160px;
+        --nf: 67px;
+        --lift: 36px;
+        border-radius: 26px
+    }
+
+    .advent-card__topper {
+        width: 54px
+    }
+
+    .advent-card--large .advent-card__topper {
+        width: 110px
+    }
+
+    .advent-card__badge {
+        font-size: 21px;
+        top: 8px;
+        right: 10px
+    }
+
+    .advent-card.advent-card--large .advent-card__badge {
+        font-size: 30px
+    }
+
+    .advent-countdown__row b {
+        min-width: 30px;
+        font-size: 27px
+    }
+
+    .advent-modal {
+        padding: 56px 16px 24px
+    }
+
+    .advent-modal__sheet {
+        padding: 42px 18px 20px
+    }
+
+    .advent-modal__emoji {
+        font-size: 64px
+    }
+
+    .advent-modal__sheet h2 {
+        font-size: 34px
+    }
+
+    .advent-toast {
+        width: calc(100vw - 28px);
+        padding: 10px 16px 10px 10px
+    }
+}
+
+@media (max-width:380px) {
+    .advent-title {
+        font-size: 34px
+    }
+}

@@ -1,0 +1,803 @@
+:root {
+    --wine: #2a0614;
+    --burg: #5a0f27;
+    --cherry: #9b1b3a;
+    --rose: #d4527a;
+    --blush: #ffe1e6;
+    --gold: #f1d3a0;
+    --cream: #fff4ee;
+    --ink: #4a0b22;
+    --script: 'Yellowtail', cursive;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--sans);
+    color: var(--cream);
+    background: radial-gradient(800px 480px at 15% 0%, rgba(212, 82, 122, .28), transparent 65%),
+        radial-gradient(800px 560px at 90% 35%, rgba(155, 27, 58, .35), transparent 65%),
+        linear-gradient(180deg, #2a0614, #45091f 50%, #2b0716);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom)
+}
+
+#snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50
+}
+
+.advent-calendar {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 20px 40px;
+    position: relative;
+    z-index: 1
+}
+
+/* Cabecera: el lazo sostiene el título */
+.advent-calendar__header {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: rise 1s ease-out both
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(-14px)
+    }
+}
+
+.advent-header-bow {
+    --rib: #c42040;
+    width: 96px;
+    display: block;
+    margin: 0 auto 12px;
+    overflow: visible;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4));
+    animation: bowPulse 4s ease-in-out infinite
+}
+
+.advent-title__br {
+    display: none
+}
+
+.advent-title {
+    font-family: var(--serif);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    font-size: 51px;
+    line-height: 1.2;
+    color: var(--blush);
+    text-shadow: 0 0 24px rgba(244, 163, 184, .4), 0 2px 0 rgba(90, 15, 39, .8)
+}
+
+
+
+.advent-dedication {
+    margin: 12px auto 28px;
+    max-width: 540px;
+    font-family: var(--script);
+    font-size: 45px;
+    line-height: 1.1;
+    text-wrap: balance;
+    color: var(--gold);
+    text-shadow: 0 0 22px rgba(244, 163, 184, .35)
+}
+
+.advent-calendar__message {
+    max-width: 520px;
+    min-height: 56px;
+    margin: 4px auto 16px;
+    padding: 0 6px;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--cream)
+}
+
+.is-changing {
+    animation: msgIn .9s ease-out
+}
+
+@keyframes msgIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+}
+
+.advent-calendar__status {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 7px 18px;
+    border-radius: 18px;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+    min-height: 35px;
+    background: rgba(255, 225, 230, .1);
+    backdrop-filter: blur(4px)
+}
+
+.advent-calendar__status p {
+    margin: 0
+}
+
+.advent-calendar__status strong {
+    font-weight: 700
+}
+
+.advent-calendar__status:empty {
+    display: none
+}
+
+.advent-countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    padding: 8px 18px;
+    border-radius: 18px;
+    background: rgba(255, 225, 230, .08);
+    border: 1px solid rgba(241, 211, 160, .4)
+}
+
+.advent-countdown[hidden] {
+    display: none
+}
+
+.advent-countdown small {
+    display: block;
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--blush)
+}
+
+.advent-countdown__row {
+    display: flex;
+    gap: 4px;
+    align-items: baseline;
+    justify-content: center
+}
+
+.advent-countdown__row b {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--gold);
+    min-width: 36px;
+    font-variant-numeric: tabular-nums
+}
+
+.advent-countdown__row i {
+    font-style: normal;
+    opacity: .8;
+    margin-right: 8px
+}
+
+.advent-preview {
+    position: fixed;
+    left: 12px;
+    top: calc(12px + env(safe-area-inset-top));
+    z-index: 90;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: rgba(255, 244, 238, .92);
+    color: var(--cherry);
+    font-size: 13px;
+    font-weight: 500
+}
+
+.advent-preview[hidden] {
+    display: none
+}
+
+/* Calendario */
+.advent-calendar__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-auto-rows: 160px;
+    grid-auto-flow: dense;
+    gap: 22px 16px;
+    padding-top: 22px
+}
+
+.advent-card {
+    --c1: #8c1c3b;
+    --c2: #5a0f27;
+    --rib: #f1d3a0;
+    --tw: 88px;
+    --th: 86px;
+    --nf: 37px;
+    --lift: 16px;
+    position: relative;
+    border: 0;
+    border-radius: 22px;
+    cursor: pointer;
+    color: var(--cream);
+    font-family: inherit;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(rgba(255, 255, 255, .08) 1.5px, transparent 2px) 0 0/18px 18px,
+        linear-gradient(150deg, var(--c1), var(--c2));
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .28), 0 14px 24px rgba(0, 0, 0, .35);
+    transition: transform .3s ease, filter .3s;
+    animation: pop .7s ease-out both;
+    animation-delay: calc(var(--k) * 45ms + .15s)
+}
+
+.advent-card.advent-card--medium {
+    --tw: 120px;
+    --nf: 38px
+}
+
+.advent-card.advent-card--large {
+    --tw: 130px;
+    --th: 150px;
+    --nf: 61px;
+    --lift: 30px;
+    border-radius: 28px
+}
+
+.advent-card:nth-child(4n+2) {
+    --c1: #b42a4f;
+    --c2: #7d1535;
+    --rib: #ffe1e6
+}
+
+.advent-card:nth-child(4n+3) {
+    --c1: #6b1030;
+    --c2: #3f0a1c;
+    --rib: #e6708f
+}
+
+.advent-card:nth-child(4n) {
+    --c1: #c14468;
+    --c2: #8e2148;
+    --rib: #fbe3c0
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.92)
+    }
+}
+
+.advent-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(255, 255, 255, .16), transparent 35%, transparent 70%, rgba(0, 0, 0, .2))
+}
+
+/* Listón en cruz */
+.advent-card__ribbon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity .4s
+}
+
+.advent-card__ribbon .advent-card__ribbon-band {
+    fill: var(--rib);
+    stroke: rgba(0, 0, 0, .2);
+    stroke-width: 1
+}
+
+.advent-card__ribbon .advent-card__ribbon-shine {
+    fill: rgba(255, 255, 255, .45)
+}
+
+/* Etiqueta con fecha y lazo (o candado) */
+.advent-card__label {
+    position: relative;
+    z-index: 2;
+    margin-top: var(--lift);
+    transform: rotate(-2deg)
+}
+
+.advent-card:nth-child(even) .advent-card__label {
+    transform: rotate(2deg)
+}
+
+.advent-card__tag {
+    width: var(--tw);
+    height: var(--th);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: var(--cream);
+    color: var(--cherry);
+    border-radius: 10px 15px 9px 14px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .18), 0 9px 16px rgba(0, 0, 0, .25)
+}
+
+.advent-card__topper {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: calc(100% - 10px);
+    width: min(calc(var(--tw) * .72), 64px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .35))
+}
+
+.advent-card--large .advent-card__topper {
+    width: 110px
+}
+
+.advent-card__topper svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible
+}
+
+.advent-card__bow {
+    transform-origin: 50% 60%
+}
+
+.advent-card--today .advent-card__bow {
+    animation: bowPulse 2.4s ease-in-out infinite
+}
+
+.advent-card--ready:hover .advent-card__bow {
+    animation: bowPulse 1.2s ease-in-out infinite
+}
+
+@keyframes bowPulse {
+    50% {
+        transform: scale(1.08) rotate(-2deg)
+    }
+}
+
+.advent-card__topper .advent-card__lock {
+    width: 50%;
+    margin: 0 auto
+}
+
+.advent-card__lock-shackle {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 5;
+    stroke-linecap: round
+}
+
+.advent-card__lock-body {
+    fill: var(--blush);
+    stroke: var(--gold);
+    stroke-width: 2.5
+}
+
+.advent-card__lock-hole {
+    fill: var(--cherry)
+}
+
+.advent-card__number {
+    font-family: var(--serif);
+    font-size: var(--nf);
+    font-weight: 700;
+    line-height: 1
+}
+
+.advent-card__month {
+    font-family: var(--script);
+    font-size: calc(var(--nf) * .4);
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--rose)
+}
+
+.advent-card__badge {
+    position: absolute;
+    z-index: 3;
+    top: 8px;
+    right: 11px;
+    font-size: 22px;
+    animation: emojiIn .8s ease-out both
+}
+
+.advent-card.advent-card--large .advent-card__badge {
+    font-size: 32px;
+    top: 14px;
+    right: 18px
+}
+
+.advent-card.advent-card--locked {
+    filter: saturate(.85) brightness(.95)
+}
+
+.advent-card.advent-card--missed {
+    filter: saturate(.3) brightness(.7)
+}
+
+.advent-card.advent-card--today {
+    animation: pop .7s both, glow 2.8s ease-in-out 1s infinite;
+    box-shadow: 0 0 0 2px var(--gold), 0 0 28px 4px rgba(244, 163, 184, .45), 0 8px 0 rgba(0, 0, 0, .28)
+}
+
+@keyframes glow {
+    50% {
+        box-shadow: 0 0 0 2px var(--gold), 0 0 38px 8px rgba(244, 163, 184, .65), 0 8px 0 rgba(0, 0, 0, .28)
+    }
+}
+
+.advent-card.advent-card--opened .advent-card__ribbon {
+    opacity: .35
+}
+
+.advent-card.is-shaking {
+    animation: shake .5s
+}
+
+@keyframes shake {
+    20% {
+        transform: translateX(-7px) rotate(-2deg)
+    }
+
+    40% {
+        transform: translateX(7px) rotate(2deg)
+    }
+
+    60% {
+        transform: translateX(-5px)
+    }
+
+    80% {
+        transform: translateX(5px)
+    }
+}
+
+.advent-card.is-wobbling {
+    animation: wobble .8s
+}
+
+@keyframes wobble {
+    15% {
+        transform: rotate(-6deg) scale(1.03)
+    }
+
+    30% {
+        transform: rotate(5deg)
+    }
+
+    45% {
+        transform: rotate(-3deg)
+    }
+
+    60% {
+        transform: rotate(2deg)
+    }
+}
+
+.advent-card.is-hopping {
+    animation: hop .7s
+}
+
+@keyframes hop {
+    30% {
+        transform: translateY(-14px) scale(1.04)
+    }
+
+    55% {
+        transform: translateY(0) scale(.98)
+    }
+
+    75% {
+        transform: translateY(-5px)
+    }
+}
+
+@media (hover:hover) {
+    .advent-card:hover {
+        transform: translateY(-5px) scale(1.02)
+    }
+}
+
+.advent-card:active {
+    transform: scale(.96)
+}
+
+.advent-card:focus-visible,
+.advent-button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px
+}
+
+.advent-calendar__rules {
+    text-align: center;
+    margin-top: 34px;
+    font-style: italic;
+    font-size: 17px;
+    opacity: .8
+}
+
+.advent-rules--mobile {
+    display: none
+}
+
+.advent-signature {
+    margin-top: 25px;
+    text-align: center;
+    font-family: var(--serif);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 16px;
+    color: #f4a3b8
+}
+
+.advent-signature::before {
+    content: "♡  ";
+    font-family: var(--sans);
+    font-size: 12px
+}
+
+.advent-signature::after {
+    content: "  ♡";
+    font-family: var(--sans);
+    font-size: 12px
+}
+
+.advent-calendar__finale {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 30px 10px;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.6
+}
+
+.advent-calendar__finale b {
+    display: block;
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 48px;
+    color: var(--gold)
+}
+
+/* Ventana del regalo */
+.advent-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 64px 20px 28px;
+    background: rgba(24, 3, 12, .82);
+    backdrop-filter: blur(6px);
+    animation: fade .3s both
+}
+
+.advent-modal[hidden] {
+    display: none
+}
+
+@keyframes fade {
+    from {
+        opacity: 0
+    }
+}
+
+.advent-modal__sheet {
+    position: relative;
+    width: min(420px, 100%);
+    text-align: center;
+    padding: 46px 24px 24px;
+    border-radius: 24px;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff8f4, #ffe9ec);
+    box-shadow: 0 0 0 1px var(--gold), 0 0 0 7px #fff4ee, 0 0 0 8px rgba(155, 27, 58, .4), 0 30px 80px rgba(0, 0, 0, .6);
+    animation: sheetIn .8s ease-out both
+}
+
+@keyframes sheetIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.94)
+    }
+}
+
+.advent-modal__bow {
+    --rib: #c42040;
+    position: absolute;
+    left: 50%;
+    top: -38px;
+    width: 86px;
+    margin-left: -43px;
+    overflow: visible;
+    filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .35))
+}
+
+.advent-modal__label {
+    display: inline-block;
+    padding: 3px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cherry);
+    background: rgba(155, 27, 58, .1)
+}
+
+.advent-modal__emoji {
+    font-size: 77px;
+    margin: 8px 0 2px;
+    animation: emojiIn 1s .2s ease-out both, float 4s 1.3s ease-in-out infinite
+}
+
+@keyframes emojiIn {
+    from {
+        opacity: 0;
+        transform: scale(.4) rotate(-20deg)
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-6px)
+    }
+}
+
+.advent-modal__sheet h2 {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 37px;
+    line-height: 1.15;
+    color: var(--cherry);
+    margin-bottom: 8px;
+    animation: up .6s .4s both
+}
+
+.advent-modal__sheet p {
+    font-size: 18px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    animation: up .6s .55s both
+}
+
+@keyframes up {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+}
+
+.advent-modal__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center
+}
+
+.advent-modal__actions .advent-button {
+    width: 100%;
+    max-width: 280px
+}
+
+.advent-button {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    border: 0;
+    border-radius: 99px;
+    cursor: pointer;
+    padding: 12px 26px;
+    color: var(--cream);
+    background: linear-gradient(135deg, var(--cherry), #c43a64);
+    box-shadow: 0 4px 0 #5a0f27;
+    transition: transform .15s;
+    animation: up .6s .7s both
+}
+
+.advent-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #5a0f27
+}
+
+.advent-button.advent-button--secondary {
+    background: transparent;
+    color: var(--cherry);
+    box-shadow: inset 0 0 0 1.5px var(--cherry);
+    animation: up .6s .85s both
+}
+
+/* Avisos de paciencia */
+.advent-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    max-width: min(92vw, 420px);
+    transform: translate(-50%, 30px);
+    opacity: 0;
+    pointer-events: none;
+    padding: 12px 22px 12px 12px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #fff8f4, #ffe9ec);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--gold), 0 0 0 5px rgba(255, 244, 238, .9), 0 16px 36px rgba(0, 0, 0, .4);
+    transition: transform .6s cubic-bezier(.2, 1.2, .4, 1), opacity .4s
+}
+
+.advent-toast.is-visible {
+    transform: translate(-50%, 0);
+    opacity: 1
+}
+
+.advent-toast__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: linear-gradient(135deg, #ffe1e6, #f7b6c6)
+}
+
+.is-visible .advent-toast__icon {
+    animation: float 2.4s ease-in-out infinite
+}
+
+.advent-toast__title {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--cherry);
+    font-size: 19px;
+    line-height: 1.2
+}
+
+.advent-toast__text {
+    display: block;
+    font-size: 15px;
+    line-height: 1.35;
+    margin-top: 2px
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important
+    }
+}
