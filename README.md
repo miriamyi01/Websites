@@ -12,10 +12,10 @@ Proyectos web independientes, cada uno en su propia carpeta y con demo en vivo.
 ## Tecnologías que uso 🛠️
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-8C29E2?style=flat-square&logo=html5&logoColor=white">
-  <img src="https://img.shields.io/badge/CSS3-DB4078?style=flat-square&logo=css3&logoColor=white">
-  <img src="https://img.shields.io/badge/JavaScript-8C29E2?style=flat-square&logo=javascript&logoColor=white">
-  <img src="https://img.shields.io/badge/GitHub%20Pages-DB4078?style=flat-square&logo=githubpages&logoColor=white">
+  <img src="https://img.shields.io/badge/HTML5-1A73E8?style=flat-square&logo=html5&logoColor=white">
+  <img src="https://img.shields.io/badge/CSS3-5B9BF5?style=flat-square&logo=css3&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-1A73E8?style=flat-square&logo=javascript&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub%20Pages-5B9BF5?style=flat-square&logo=githubpages&logoColor=white">
 </p>
 
 ## Mi meta 🎯
