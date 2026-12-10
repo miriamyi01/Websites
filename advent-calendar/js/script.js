@@ -225,7 +225,14 @@
 
   // ====== PASSWORD-PROTECTED PREVIEW ======
   const eye = $('#preview-toggle'), lock = $('#lock'), pass = $('#lock-input'), lockError = $('#lock-error');
-  const closeLock = () => { lock.hidden = true; pass.value = ''; lockError.textContent = ''; };
+  const show = $('#lock-show');
+  function showPass(on) {
+    pass.type = on ? 'text' : 'password';
+    show.setAttribute('aria-pressed', String(on));
+    show.setAttribute('aria-label', on ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  }
+  show.addEventListener('click', () => { showPass(pass.type === 'password'); pass.focus({ preventScroll: true }); });
+  const closeLock = () => { lock.hidden = true; pass.value = ''; lockError.textContent = ''; showPass(false); };
   const sha256 = async text => {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');

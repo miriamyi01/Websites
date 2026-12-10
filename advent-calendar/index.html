@@ -81,7 +81,12 @@
       <div class="advent-modal__emoji">🤫</div>
       <h2 id="lock-title">Shhh, es un secretito</h2>
       <p>Escribe la contraseña para asomarte a las sorpresas.</p>
-      <input id="lock-input" class="advent-lock__input" type="password" autocomplete="off" autocapitalize="off" aria-label="Contraseña" required>
+      <div class="advent-lock__field">
+        <input id="lock-input" class="advent-lock__input" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Tu contraseña" aria-label="Contraseña" required>
+        <button id="lock-show" class="advent-lock__show" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g class="advent-lock__open"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g><path class="advent-lock__closed" d="M3 10c2.5 3.5 5.500 5 9 5s6.500-1.500 9-5M5 13l-2 2.500M9.500 15l-.8 3M14.500 15l.8 3M19 13l2 2.500"/></svg>
+        </button>
+      </div>
       <div id="lock-error" class="advent-lock__error" role="alert"></div>
       <div class="advent-modal__actions">
         <button class="advent-button" type="submit">Abrir sorpresas</button>

@@ -228,12 +228,12 @@ body {
     height: 32px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(241, 211, 160, .35);
+    border: 0;
     border-radius: 50%;
     cursor: pointer;
     color: var(--blush);
-    background: rgba(90, 15, 39, .6);
-    opacity: .6
+    background: none;
+    opacity: .55
 }
 
 .advent-eye svg {
@@ -256,10 +256,15 @@ body {
     outline-offset: 3px
 }
 
+.advent-lock__field {
+    position: relative;
+    max-width: 280px;
+    margin: 0 auto
+}
+
 .advent-lock__input {
     width: 100%;
-    max-width: 280px;
-    padding: 11px 18px;
+    padding: 11px 46px;
     border: 1.5px solid var(--cherry);
     border-radius: 99px;
     font-family: var(--sans);
@@ -269,11 +274,72 @@ body {
     background: #fff
 }
 
+.advent-lock__input::placeholder {
+    color: var(--rose);
+    font-style: italic
+}
+
+.advent-lock__show {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--cherry);
+    background: none
+}
+
+.advent-lock__show svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.advent-lock__show .advent-lock__open,
+.advent-lock__show[aria-pressed="true"] .advent-lock__closed {
+    display: none
+}
+
+.advent-lock__show[aria-pressed="true"] .advent-lock__open {
+    display: inline
+}
+
+.advent-lock__show:focus-visible {
+    outline: 3px solid var(--gold)
+}
+
 .advent-lock__error {
     min-height: 22px;
-    margin: 6px 0 10px;
-    font-size: 14px;
+    margin: 8px 0 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
     color: var(--cherry)
+}
+
+/* Blinking eye. */
+.advent-eye svg {
+    animation: blink 4s ease-in-out infinite
+}
+
+@keyframes blink {
+    0%, 90%, 100% {
+        transform: scaleY(1)
+    }
+
+    95% {
+        transform: scaleY(.1)
+    }
 }
 
 /* Calendar grid and gift cards. */
