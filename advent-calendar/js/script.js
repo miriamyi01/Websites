@@ -2,69 +2,20 @@
   // ====== CUSTOMIZE CONTENT AND DATES ======
   // Edit START, GIFTS, DAILY, PRE_MESSAGE, FINAL_MESSAGE, and PATIENCE to personalize the calendar.
   // Keep 24 entries in GIFTS and DAILY, in matching day order. PATIENCE supports the {d} date placeholder.
+  const unpack = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t), c => c.charCodeAt(0))));
   const START = new Date(2026, 11, 1);   // Day 1 is December 1, 2026; the last day is December 24.
   const TOTAL = 24;
-  const params = new URLSearchParams(location.search);
-  // PREVIEW: true shows every gift as open without saving progress.
-  // To preview all gifts, open the page with ?preview=1.
-  const PREVIEW_DEFAULT = false;
-  const PREVIEW = params.has('preview') ? params.get('preview') !== '0' : PREVIEW_DEFAULT;
+  // PREVIEW shows every gift as open without saving progress.
+  // It is turned on only with the eye button (bottom right) and the password.
+  let PREVIEW = false;
+  // SHA-256 of the preview password.
+  const PREVIEW_HASH = '5639116cbb030e5bc480632927ff46348249d1f7d99d2c671d1e20e148ed7834';
   const KEY = 'advent-calendar-2026';
 
-  const GIFTS = [
-    ['🍫','Tu chocolate favorito','Vale por el chocolate que más te guste, mi amor. Tú lo eliges y yo lo pago.'],
-    ['🍿','Noche de película','Tú eliges la peli, cielo, y yo pongo las palomitas y los abrazos.'],
-    ['🍪','Galletas para ti','Una tanda de galletitas ricas, mi niño bonito, escogidas con cariño para ti.'],
-    ['☕','Cita de café','Un cafecito juntos, mi vida, sin celulares y con mucha plática.'],
-    ['💌','Una carta para ti','Te escribiré cinco razones por las que te amo, cielo.'],
-    ['🍬','Bolsita de dulces','Una bolsita con tus dulces favoritos para el antojo, mi amor.'],
-    ['🍕','Noche de pizza','Pizza a tu gusto, pijama y cero preocupaciones, Jorge.'],
-    ['🤗','Abrazos y mimos','Vale por un masaje y todos los abrazos que quieras, mi vida.'],
-    ['🎮','Tarde de videojuegos','Una tarde jugando lo que tú quieras, cielo (y te dejo ganar... tal vez).'],
-    ['🍦','Cita de helado','Salimos por un helado y caminamos sin prisa, mi amor.'],
-    ['📸','Sesión de fotos','Una mini sesión de fotos juntos para guardar este recuerdo, mi niño bonito.'],
-    ['🧁','Postre sorpresa','Un postrecito sorpresa para endulzarte el día, mi vida.'],
-    ['🎶','Playlist para ti','Una playlist con canciones que me recuerdan a ti, cielo.'],
-    ['🍝','Cena en casa','Pedimos tu platillo favorito y cenamos con velitas y todo, mi amor.'],
-    ['🎈','Plan sorpresa','Un plan secreto que solo yo sé. Tú solo di que sí, mi niño bonito.'],
-    ['🍩','Dulce del día','Pasamos por tu dulce favorito, el que quieras, mi vida.'],
-    ['🕯️','Noche de spa','Velitas, mascarillas y música tranquila para los dos, cielo.'],
-    ['🎲','Noche de juegos','Juegos de mesa. El que pierda le da un beso al ganador, mi amor.'],
-    ['🥂','Cita elegante','Nos arreglamos y salimos a cenar bonito, mi niño bonito.'],
-    ['🧸','Día de mimos','Hoy es día de apapachos, mi vida. Tú decides cuántos.'],
-    ['🍭','Paleta gigante','Un dulce gigante para el niño lindo que llevas dentro, cielo.'],
-    ['🌟','Nuestros recuerdos','Vemos nuestras fotos y recordamos los mejores momentos, mi amor.'],
-    ['🎁','Regalo especial','Un regalito que preparé con mucho cariño, Jorge.'],
-    ['💝','Mi promesa','Hoy es Nochebuena y mi mejor regalo eres tú. Te prometo otro año a tu lado. Te amo, mi vida.'],
-  ];
+  const GIFTS = unpack('W1si8J+NqyIsIlR1IGNob2NvbGF0ZSBmYXZvcml0byIsIlZhbGUgcG9yIGVsIGNob2NvbGF0ZSBxdWUgbcOhcyB0ZSBndXN0ZSwgbWkgYW1vci4gVMO6IGxvIGVsaWdlcyB5IHlvIGxvIHBhZ28uIl0sWyLwn42/IiwiTm9jaGUgZGUgcGVsw61jdWxhIiwiVMO6IGVsaWdlcyBsYSBwZWxpLCBjaWVsbywgeSB5byBwb25nbyBsYXMgcGFsb21pdGFzIHkgbG9zIGFicmF6b3MuIl0sWyLwn42qIiwiR2FsbGV0YXMgcGFyYSB0aSIsIlVuYSB0YW5kYSBkZSBnYWxsZXRpdGFzIHJpY2FzLCBtaSBuacOxbyBib25pdG8sIGVzY29naWRhcyBjb24gY2FyacOxbyBwYXJhIHRpLiJdLFsi4piVIiwiQ2l0YSBkZSBjYWbDqSIsIlVuIGNhZmVjaXRvIGp1bnRvcywgbWkgdmlkYSwgc2luIGNlbHVsYXJlcyB5IGNvbiBtdWNoYSBwbMOhdGljYS4iXSxbIvCfkowiLCJVbmEgY2FydGEgcGFyYSB0aSIsIlRlIGVzY3JpYmlyw6kgY2luY28gcmF6b25lcyBwb3IgbGFzIHF1ZSB0ZSBhbW8sIGNpZWxvLiJdLFsi8J+NrCIsIkJvbHNpdGEgZGUgZHVsY2VzIiwiVW5hIGJvbHNpdGEgY29uIHR1cyBkdWxjZXMgZmF2b3JpdG9zIHBhcmEgZWwgYW50b2pvLCBtaSBhbW9yLiJdLFsi8J+NlSIsIk5vY2hlIGRlIHBpenphIiwiUGl6emEgYSB0dSBndXN0bywgcGlqYW1hIHkgY2VybyBwcmVvY3VwYWNpb25lcywgSm9yZ2UuIl0sWyLwn6SXIiwiQWJyYXpvcyB5IG1pbW9zIiwiVmFsZSBwb3IgdW4gbWFzYWplIHkgdG9kb3MgbG9zIGFicmF6b3MgcXVlIHF1aWVyYXMsIG1pIHZpZGEuIl0sWyLwn46uIiwiVGFyZGUgZGUgdmlkZW9qdWVnb3MiLCJVbmEgdGFyZGUganVnYW5kbyBsbyBxdWUgdMO6IHF1aWVyYXMsIGNpZWxvICh5IHRlIGRlam8gZ2FuYXIuLi4gdGFsIHZleikuIl0sWyLwn42mIiwiQ2l0YSBkZSBoZWxhZG8iLCJTYWxpbW9zIHBvciB1biBoZWxhZG8geSBjYW1pbmFtb3Mgc2luIHByaXNhLCBtaSBhbW9yLiJdLFsi8J+TuCIsIlNlc2nDs24gZGUgZm90b3MiLCJVbmEgbWluaSBzZXNpw7NuIGRlIGZvdG9zIGp1bnRvcyBwYXJhIGd1YXJkYXIgZXN0ZSByZWN1ZXJkbywgbWkgbmnDsW8gYm9uaXRvLiJdLFsi8J+ngSIsIlBvc3RyZSBzb3JwcmVzYSIsIlVuIHBvc3RyZWNpdG8gc29ycHJlc2EgcGFyYSBlbmR1bHphcnRlIGVsIGTDrWEsIG1pIHZpZGEuIl0sWyLwn462IiwiUGxheWxpc3QgcGFyYSB0aSIsIlVuYSBwbGF5bGlzdCBjb24gY2FuY2lvbmVzIHF1ZSBtZSByZWN1ZXJkYW4gYSB0aSwgY2llbG8uIl0sWyLwn42dIiwiQ2VuYSBlbiBjYXNhIiwiUGVkaW1vcyB0dSBwbGF0aWxsbyBmYXZvcml0byB5IGNlbmFtb3MgY29uIHZlbGl0YXMgeSB0b2RvLCBtaSBhbW9yLiJdLFsi8J+OiCIsIlBsYW4gc29ycHJlc2EiLCJVbiBwbGFuIHNlY3JldG8gcXVlIHNvbG8geW8gc8OpLiBUw7ogc29sbyBkaSBxdWUgc8OtLCBtaSBuacOxbyBib25pdG8uIl0sWyLwn42pIiwiRHVsY2UgZGVsIGTDrWEiLCJQYXNhbW9zIHBvciB0dSBkdWxjZSBmYXZvcml0bywgZWwgcXVlIHF1aWVyYXMsIG1pIHZpZGEuIl0sWyLwn5Wv77iPIiwiTm9jaGUgZGUgc3BhIiwiVmVsaXRhcywgbWFzY2FyaWxsYXMgeSBtw7pzaWNhIHRyYW5xdWlsYSBwYXJhIGxvcyBkb3MsIGNpZWxvLiJdLFsi8J+OsiIsIk5vY2hlIGRlIGp1ZWdvcyIsIkp1ZWdvcyBkZSBtZXNhLiBFbCBxdWUgcGllcmRhIGxlIGRhIHVuIGJlc28gYWwgZ2FuYWRvciwgbWkgYW1vci4iXSxbIvCfpYIiLCJDaXRhIGVsZWdhbnRlIiwiTm9zIGFycmVnbGFtb3MgeSBzYWxpbW9zIGEgY2VuYXIgYm9uaXRvLCBtaSBuacOxbyBib25pdG8uIl0sWyLwn6e4IiwiRMOtYSBkZSBtaW1vcyIsIkhveSBlcyBkw61hIGRlIGFwYXBhY2hvcywgbWkgdmlkYS4gVMO6IGRlY2lkZXMgY3XDoW50b3MuIl0sWyLwn42tIiwiUGFsZXRhIGdpZ2FudGUiLCJVbiBkdWxjZSBnaWdhbnRlIHBhcmEgZWwgbmnDsW8gbGluZG8gcXVlIGxsZXZhcyBkZW50cm8sIGNpZWxvLiJdLFsi8J+MnyIsIk51ZXN0cm9zIHJlY3VlcmRvcyIsIlZlbW9zIG51ZXN0cmFzIGZvdG9zIHkgcmVjb3JkYW1vcyBsb3MgbWVqb3JlcyBtb21lbnRvcywgbWkgYW1vci4iXSxbIvCfjoEiLCJSZWdhbG8gZXNwZWNpYWwiLCJVbiByZWdhbGl0byBxdWUgcHJlcGFyw6kgY29uIG11Y2hvIGNhcmnDsW8sIEpvcmdlLiJdLFsi8J+SnSIsIk1pIHByb21lc2EiLCJIb3kgZXMgTm9jaGVidWVuYSB5IG1pIG1lam9yIHJlZ2FsbyBlcmVzIHTDui4gVGUgcHJvbWV0byBvdHJvIGHDsW8gYSB0dSBsYWRvLiBUZSBhbW8sIG1pIHZpZGEuIl1d');
 
   // Customize one daily message per calendar day; these appear below the title.
-  const DAILY = [
-    'Empezamos, mi amor. Cada día de diciembre guardará un poquito de ti y de mí.',
-    'Mi niño hermoso, contigo hasta el invierno se siente calentito.',
-    'Mi cielo, eres mi parte favorita de cada día.',
-    'Jorge, gracias por hacerme sonreír sin intentarlo.',
-    'Hoy te mando un abrazo largo y apretadito, mi niño bonito.',
-    'Mi vida, tu risa es mi villancico favorito.',
-    'Mi niño bonito, si pudiera, te envolvería en estrellas.',
-    'Contigo todo es mejor, mi amor, hasta los lunes.',
-    'Mi cielo, eres mi regalo antes de Navidad.',
-    'Me encanta lo bonito que eres por dentro y por fuera, mi niño bonito.',
-    'Jorge, qué suerte la mía de tenerte.',
-    'A mitad del camino, mi niño hermoso, solo quiero seguir contigo.',
-    'Mi vida, eres mi calma y mi alegría al mismo tiempo.',
-    'Mi amor, que nunca te falte un abrazo mío.',
-    'Cada día te quiero un poquito más, mi niño bonito. Ya perdí la cuenta.',
-    'Mi cielo, tu mano en la mía es mi lugar favorito.',
-    'Mi niño bonito, gracias por cuidarme tanto.',
-    'Faltan pocos días, Jorge, y mi deseo ya se cumplió, tenerte.',
-    'Mi vida, me imagino mil Navidades más contigo.',
-    'Mi niño hermoso, eres lo más bonito que me pasó este año.',
-    'Mi amor, gracias por tanto cariño y tanta paciencia.',
-    'Mi cielo, hoy pido un deseo, que sigamos así de felices.',
-    'Mañana es Nochebuena, Jorge. Gracias por ser mi hogar.',
-    'Feliz Nochebuena, mi niño bonito. Tú eres mi mejor regalo. Te amo.',
-  ];
+  const DAILY = unpack('WyJFbXBlemFtb3MsIG1pIGFtb3IuIENhZGEgZMOtYSBkZSBkaWNpZW1icmUgZ3VhcmRhcsOhIHVuIHBvcXVpdG8gZGUgdGkgeSBkZSBtw60uIiwiTWkgbmnDsW8gaGVybW9zbywgY29udGlnbyBoYXN0YSBlbCBpbnZpZXJubyBzZSBzaWVudGUgY2FsZW50aXRvLiIsIk1pIGNpZWxvLCBlcmVzIG1pIHBhcnRlIGZhdm9yaXRhIGRlIGNhZGEgZMOtYS4iLCJKb3JnZSwgZ3JhY2lhcyBwb3IgaGFjZXJtZSBzb25yZcOtciBzaW4gaW50ZW50YXJsby4iLCJIb3kgdGUgbWFuZG8gdW4gYWJyYXpvIGxhcmdvIHkgYXByZXRhZGl0bywgbWkgbmnDsW8gYm9uaXRvLiIsIk1pIHZpZGEsIHR1IHJpc2EgZXMgbWkgdmlsbGFuY2ljbyBmYXZvcml0by4iLCJNaSBuacOxbyBib25pdG8sIHNpIHB1ZGllcmEsIHRlIGVudm9sdmVyw61hIGVuIGVzdHJlbGxhcy4iLCJDb250aWdvIHRvZG8gZXMgbWVqb3IsIG1pIGFtb3IsIGhhc3RhIGxvcyBsdW5lcy4iLCJNaSBjaWVsbywgZXJlcyBtaSByZWdhbG8gYW50ZXMgZGUgTmF2aWRhZC4iLCJNZSBlbmNhbnRhIGxvIGJvbml0byBxdWUgZXJlcyBwb3IgZGVudHJvIHkgcG9yIGZ1ZXJhLCBtaSBuacOxbyBib25pdG8uIiwiSm9yZ2UsIHF1w6kgc3VlcnRlIGxhIG3DrWEgZGUgdGVuZXJ0ZS4iLCJBIG1pdGFkIGRlbCBjYW1pbm8sIG1pIG5pw7FvIGhlcm1vc28sIHNvbG8gcXVpZXJvIHNlZ3VpciBjb250aWdvLiIsIk1pIHZpZGEsIGVyZXMgbWkgY2FsbWEgeSBtaSBhbGVncsOtYSBhbCBtaXNtbyB0aWVtcG8uIiwiTWkgYW1vciwgcXVlIG51bmNhIHRlIGZhbHRlIHVuIGFicmF6byBtw61vLiIsIkNhZGEgZMOtYSB0ZSBxdWllcm8gdW4gcG9xdWl0byBtw6FzLCBtaSBuacOxbyBib25pdG8uIFlhIHBlcmTDrSBsYSBjdWVudGEuIiwiTWkgY2llbG8sIHR1IG1hbm8gZW4gbGEgbcOtYSBlcyBtaSBsdWdhciBmYXZvcml0by4iLCJNaSBuacOxbyBib25pdG8sIGdyYWNpYXMgcG9yIGN1aWRhcm1lIHRhbnRvLiIsIkZhbHRhbiBwb2NvcyBkw61hcywgSm9yZ2UsIHkgbWkgZGVzZW8geWEgc2UgY3VtcGxpw7MsIHRlbmVydGUuIiwiTWkgdmlkYSwgbWUgaW1hZ2lubyBtaWwgTmF2aWRhZGVzIG3DoXMgY29udGlnby4iLCJNaSBuacOxbyBoZXJtb3NvLCBlcmVzIGxvIG3DoXMgYm9uaXRvIHF1ZSBtZSBwYXPDsyBlc3RlIGHDsW8uIiwiTWkgYW1vciwgZ3JhY2lhcyBwb3IgdGFudG8gY2FyacOxbyB5IHRhbnRhIHBhY2llbmNpYS4iLCJNaSBjaWVsbywgaG95IHBpZG8gdW4gZGVzZW8sIHF1ZSBzaWdhbW9zIGFzw60gZGUgZmVsaWNlcy4iLCJNYcOxYW5hIGVzIE5vY2hlYnVlbmEsIEpvcmdlLiBHcmFjaWFzIHBvciBzZXIgbWkgaG9nYXIuIiwiRmVsaXogTm9jaGVidWVuYSwgbWkgbmnDsW8gYm9uaXRvLiBUw7ogZXJlcyBtaSBtZWpvciByZWdhbG8uIFRlIGFtby4iXQ==');
   const PRE_MESSAGE = 'Mañana empieza la magia, mi amor. Prepárate para 24 sorpresas.';
   const FINAL_MESSAGE = 'Gracias por esta Navidad, mi niño hermoso. Te amo muchísimo.';
 
@@ -99,10 +50,18 @@
   // ====== HELPERS ======
   const $ = s => document.querySelector(s);
   const cal = $('#calendar'), modal = $('#modal'), toastEl = $('#toast'), status = $('#status');
-  const override = new URLSearchParams(location.search).get('date'); // Test with ?date=2026-12-10.
+  let offset = 0, synced = false; // Difference between the server clock and the device clock.
+  async function syncClock() {
+    if (!location.protocol.startsWith('http')) return;
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 3000);
+    try {
+      const res = await fetch(location.pathname + '?t=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: stop.signal });
+      const server = Date.parse(res.headers.get('Date'));
+      if (server) { offset = server + (+res.headers.get('Age') || 0) * 1000 - Date.now(); synced = true; }
+    } catch {} finally { clearTimeout(timer); }
+  }
   const now = () => {
-    if (override) { const [y, m, d] = override.split('-').map(Number); return new Date(y, m - 1, d, 12); }
-    return new Date();
+    return new Date(Date.now() + offset);
   };
   const sod = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const rawDay = () => Math.round((sod(now()) - START) / 864e5) + 1;
@@ -110,7 +69,8 @@
   // Store the latest day seen so missed gifts stay closed if the device date changes.
   const dayNum = () => {
     const d = rawDay();
-    if (PREVIEW || override) return d;
+    if (PREVIEW) return d;
+    if (synced) { try { localStorage.setItem(MAXKEY, String(d)); } catch {} return d; }
     let m = 0; try { m = +localStorage.getItem(MAXKEY) || 0; } catch {}
     if (d > m) { try { localStorage.setItem(MAXKEY, String(d)); } catch {} m = d; }
     return m;
@@ -261,7 +221,51 @@
   const close = () => { modal.hidden = true; };
   $('#modal-close').addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { close(); closeLock(); } });
+
+  // ====== PASSWORD-PROTECTED PREVIEW ======
+  const eye = $('#preview-toggle'), lock = $('#lock'), pass = $('#lock-input'), lockError = $('#lock-error');
+  const closeLock = () => { lock.hidden = true; pass.value = ''; lockError.textContent = ''; };
+  const sha256 = async text => {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
+  };
+  function setPreview(on) {
+    PREVIEW = on;
+    previewOpened.clear();
+    previewDay = Math.min(Math.max(rawDay(), 1), TOTAL);
+    $('#preview-badge').hidden = !on;
+    eye.classList.toggle('is-active', on);
+    eye.setAttribute('aria-pressed', String(on));
+    eye.setAttribute('aria-label', on ? 'Salir de la vista previa' : 'Vista previa');
+    render();
+  }
+  eye.addEventListener('click', () => {
+    if (PREVIEW) return setPreview(false);
+    lock.hidden = false;
+    pass.focus({ preventScroll: true });
+  });
+  $('#lock-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) { lockError.textContent = 'Abre la página con https, mi amor.'; return; }
+    const TRIES = KEY + '-tries';
+    let t = { n: 0, until: 0 }; try { t = JSON.parse(localStorage.getItem(TRIES)) || t; } catch {}
+    const left = t.until - (Date.now() + offset);
+    if (left > 0) { lockError.textContent = `Paciencia, mi cielo. Vuelve en ${Math.ceil(left / 60000)} min.`; return; }
+    const ok = await sha256(pass.value.trim()) === PREVIEW_HASH;
+    t = ok ? { n: 0, until: 0 } : { n: t.n + 1, until: 0 };
+    if (t.n >= 3) t = { n: 0, until: Date.now() + offset + 5 * 60000 };
+    try { localStorage.setItem(TRIES, JSON.stringify(t)); } catch {}
+    if (!ok) {
+      lockError.textContent = t.until ? 'Paciencia, mi cielo. Vuelve en 5 min.' : 'Esa no es, mi amor';
+      pass.select();
+      return;
+    }
+    closeLock();
+    setPreview(true);
+  });
+  $('#lock-cancel').addEventListener('click', closeLock);
+  lock.addEventListener('click', e => { if (e.target === lock) closeLock(); });
 
 
   // ====== COUPON (PNG IMAGE) ======
@@ -391,7 +395,7 @@
     if (n > TOTAL) { box.hidden = true; return; }
     const t = n < 1 ? START : new Date(now().getFullYear(), now().getMonth(), now().getDate() + 1);
     const rem = t - now();
-    if (rem <= 0 && !override) return render();
+    if (rem <= 0) return render();
     box.hidden = false;
     $('#countdown-label').textContent = n < 1 ? 'Faltan para empezar' : 'Próximo regalo en';
     const s = Math.max(0, Math.floor(rem / 1000));
@@ -399,7 +403,6 @@
     $('#countdown-minutes').textContent = pad(Math.floor(s % 3600 / 60));
     $('#countdown-seconds').textContent = pad(s % 60);
   }
-  setInterval(tick, 1000);
 
   // ====== SOFT SNOW AND CONFETTI ======
   const cv = $('#snow-canvas'), ctx = cv.getContext('2d');
@@ -445,6 +448,10 @@
 
   // ====== START THE CALENDAR ======
   document.body.classList.add('is-ready');
-  render();
-  addEventListener('resize', () => { if (gridCols() !== lastCols) render(); });
+  syncClock().then(() => {
+    render();
+    setInterval(tick, 1000);
+    addEventListener('resize', () => { if (gridCols() !== lastCols) render(); });
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncClock().then(render); });
 })();

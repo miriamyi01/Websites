@@ -68,6 +68,27 @@
   </div>
 
   <div id="toast" class="advent-toast" role="status"></div>
+
+  <!-- Password-protected preview. -->
+  <div id="preview-badge" class="advent-preview" hidden>Vista previa</div>
+  <button id="preview-toggle" class="advent-eye" type="button" aria-label="Vista previa" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+  </button>
+  <div id="lock" class="advent-modal" hidden>
+    <form id="lock-form" class="advent-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+      <svg class="advent-modal__bow" viewBox="0 0 114 98" aria-hidden="true"><use href="#bow"/></svg>
+      <div class="advent-modal__label">Vista previa</div>
+      <div class="advent-modal__emoji">🤫</div>
+      <h2 id="lock-title">Shhh, es un secretito</h2>
+      <p>Escribe la contraseña para asomarte a las sorpresas.</p>
+      <input id="lock-input" class="advent-lock__input" type="password" autocomplete="off" autocapitalize="off" aria-label="Contraseña" required>
+      <div id="lock-error" class="advent-lock__error" role="alert"></div>
+      <div class="advent-modal__actions">
+        <button class="advent-button" type="submit">Abrir sorpresas</button>
+        <button id="lock-cancel" class="advent-button advent-button--secondary" type="button">Cerrar</button>
+      </div>
+    </form>
+  </div>
   <script src="js/script.js"></script>
 </body>
 </html>

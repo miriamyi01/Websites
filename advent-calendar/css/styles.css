@@ -218,6 +218,64 @@ body {
     display: none
 }
 
+/* Preview eye button and password window. */
+.advent-eye {
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 90;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(241, 211, 160, .35);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--blush);
+    background: rgba(90, 15, 39, .6);
+    opacity: .6
+}
+
+.advent-eye svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round
+}
+
+.advent-eye.is-active {
+    color: var(--gold);
+    opacity: 1
+}
+
+.advent-eye:focus-visible,
+.advent-lock__input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px
+}
+
+.advent-lock__input {
+    width: 100%;
+    max-width: 280px;
+    padding: 11px 18px;
+    border: 1.5px solid var(--cherry);
+    border-radius: 99px;
+    font-family: var(--sans);
+    font-size: 16px;
+    text-align: center;
+    color: var(--ink);
+    background: #fff
+}
+
+.advent-lock__error {
+    min-height: 22px;
+    margin: 6px 0 10px;
+    font-size: 14px;
+    color: var(--cherry)
+}
+
 /* Calendar grid and gift cards. */
 .advent-calendar__grid {
     display: grid;

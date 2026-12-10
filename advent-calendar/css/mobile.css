@@ -110,6 +110,10 @@
         font-size: 34px
     }
 
+    .advent-calendar {
+        padding-bottom: 52px
+    }
+
     .advent-toast {
         width: calc(100vw - 28px);
         padding: 10px 16px 10px 10px
